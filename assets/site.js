@@ -4,11 +4,34 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
+  const EN = root.lang === 'en';
+  const loc = EN ? 'en-GB' : 'bg-BG';
+  const nf1 = new Intl.NumberFormat(loc, { maximumFractionDigits: 1 });
+  const nf0 = new Intl.NumberFormat(loc, { maximumFractionDigits: 0 });
+  const fmtH = (v) => (v >= 100 ? nf0 : nf1).format(v) + (EN ? ' h' : ' ч');
+  const fmtE = (v) => nf0.format(v) + ' €';
+  const T = EN ? {
+    basis: (m, cut) => 'Based on ' + m + ' of manual work a month, of which automation removes about ' + cut + '%. This is an estimate. The exact figure comes from a process audit.',
+    summary: (s) => s.type + ': ' + nf1.format(s.n) + ' times a month, ' + nf1.format(s.min) + ' min each, people: ' + s.p + '. Manual work about ' + fmtH(s.manualM) + ' a month. Estimated saving ' + fmtH(s.savedM) + ' a month and ' + fmtH(s.savedM * 12) + ' a year' + (s.rate ? ', about ' + fmtE(s.savedM * 12 * s.rate) + ' a year at ' + nf1.format(s.rate) + ' € an hour.' : '.'),
+    calcLabel: 'Calculator',
+    from: 'VImpact Consult website'
+  } : {
+    basis: (m, cut) => 'Изчислено при ' + m + ' ръчна работа месечно, от която автоматизацията премахва около ' + cut + ' %. Стойността е ориентировъчна. Точната се вижда след одит на процеса.',
+    summary: (s) => s.type + ': ' + nf1.format(s.n) + ' пъти месечно по ' + nf1.format(s.min) + ' мин, служители: ' + s.p + '. Ръчна работа около ' + fmtH(s.manualM) + ' месечно. Ориентировъчно спестени ' + fmtH(s.savedM) + ' месечно и ' + fmtH(s.savedM * 12) + ' годишно' + (s.rate ? ', около ' + fmtE(s.savedM * 12 * s.rate) + ' годишно при ' + nf1.format(s.rate) + ' € на час.' : '.'),
+    calcLabel: 'Калкулатор',
+    from: 'Сайт VImpact Consult'
+  };
+  const FORM = EN ? 'consultation' : 'konsultacia';
+  const ALIAS = EN ? {} : { a: 'spravki', c: 'odit', v: 'fakturi', i: 'ai', p: 'programi', m: 'prilozhenia', t: 'za-men' };
+  const norm = (h) => { h = (h || '').toLowerCase(); return ALIAS[h] || h; };
+
   const intro = $('.intro');
   const seat = $('.seat');
   const dlg = $('#dlg');
   const zm = $('.zm');
   const scene = $('.scene');
+  const reel = $('.i-reel');
+  const form = $('#inq');
   const arts = $$('.gp', dlg);
   const keys = arts.map((a) => a.dataset.k);
   const baseTitle = document.title;
@@ -16,8 +39,72 @@
   let cur = null;
   let pushed = false;
   let lastFocus = null;
+  let after = null;
   let t1 = 0;
   let t2 = 0;
+
+  /* ---------- calculator ---------- */
+  const cType = $('#c-type');
+  const cN = $('#c-n');
+  const cMin = $('#c-min');
+  const cP = $('#c-p');
+  const cRate = $('#c-rate');
+  const res = $('.res');
+  let calc = null;
+  let touched = false;
+  const num = (el, d) => {
+    const v = parseFloat(String(el.value).replace(',', '.'));
+    return isFinite(v) && v >= 0 ? v : d;
+  };
+  function defaults() {
+    const o = cType.selectedOptions[0];
+    cN.value = o.dataset.n;
+    cMin.value = o.dataset.min;
+  }
+  function compute() {
+    const o = cType.selectedOptions[0];
+    const s = {
+      id: o.value,
+      type: o.textContent.trim(),
+      n: num(cN, 0),
+      min: num(cMin, 0),
+      p: Math.max(1, Math.round(num(cP, 1))),
+      rate: num(cRate, 0),
+      cut: +o.dataset.cut
+    };
+    s.manualM = s.n * s.min * s.p / 60;
+    s.manualW = s.manualM * 12 / 52;
+    s.savedM = s.manualM * s.cut / 100;
+    const per = { w: s.savedM * 12 / 52, m: s.savedM, h: s.savedM * 6, y: s.savedM * 12 };
+    Object.keys(per).forEach((k) => {
+      $('[data-r="' + k + '"]', res).textContent = fmtH(per[k]);
+      $('[data-e="' + k + '"]', res).textContent = s.rate ? fmtE(per[k] * s.rate) : '';
+    });
+    res.classList.toggle('noeur', !s.rate);
+    $('#c-basis').textContent = T.basis(fmtH(s.manualM), s.cut);
+    calc = s;
+  }
+  function fillForm() {
+    if (!calc || !form) return;
+    const text = T.summary(calc);
+    $('.calcsum', form).value = text;
+    const box = $('.fromcalc');
+    if (box) { box.hidden = false; $('.fc', box).textContent = text; }
+    const cb = $('input[data-id="' + calc.id + '"]', form);
+    if (cb) cb.checked = true;
+    const sel = $('#q6', form);
+    if (sel && !sel.value) {
+      const h = calc.manualW;
+      sel.selectedIndex = h < 5 ? 1 : h < 10 ? 2 : h < 20 ? 3 : h < 40 ? 4 : 5;
+    }
+  }
+  if (cType) {
+    defaults();
+    compute();
+    cType.addEventListener('change', () => { defaults(); compute(); touched = true; });
+    [cN, cMin, cP, cRate].forEach((el) => el.addEventListener('input', () => { compute(); touched = true; }));
+    $('.go').addEventListener('click', () => { compute(); touched = true; knock(); });
+  }
 
   /* ---------- entering the office ---------- */
   function seatDown() {
@@ -30,12 +117,16 @@
     if (s === 'in') {
       seatDown();
       intro.setAttribute('aria-hidden', 'true');
+      if (reel) reel.pause();
       try { sessionStorage.setItem('vi-in', '1'); } catch (e) { /* private mode */ }
+      if (after) { const k = after; after = null; go(k); }
     }
   }
-  function enterNow() {
+  function enterNow(next) {
     timers.forEach(clearTimeout);
     timers = [];
+    if (next && touched) fillForm();
+    after = next || null;
     stage('in');
   }
   function knockSound() {
@@ -69,15 +160,18 @@
   }
   function knock() {
     if (intro.dataset.s !== 'door') return;
+    if (touched) fillForm();
     knockSound();
-    if (reduce.matches) { enterNow(); return; }
+    if (reduce.matches) { enterNow(FORM); return; }
+    after = FORM;
+    if (intro.scrollTop > 0) intro.scrollTo({ top: 0, behavior: 'smooth' });
     stage('knock');
     [[750, 'open'], [1750, 'walk'], [3050, 'sit'], [4300, 'in']].forEach(([ms, s]) => {
       timers.push(setTimeout(() => stage(s), ms));
     });
   }
   $('.knock').addEventListener('click', knock);
-  $('.enter').addEventListener('click', enterNow);
+  $('.enter').addEventListener('click', () => enterNow(FORM));
 
   /* ---------- the screens ---------- */
   const title = (k) => (arts.find((a) => a.dataset.k === k) || {}).dataset.title;
@@ -89,7 +183,6 @@
       const src = arts.find((x) => x.dataset.k === k);
       l.href = '#' + k;
       l.textContent = src.dataset.ch;
-      l.setAttribute('aria-label', src.dataset.title);
       l.style.setProperty('--glow', src.style.getPropertyValue('--glow'));
       if (k === a.dataset.k) l.setAttribute('aria-current', 'page');
       nav.appendChild(l);
@@ -215,11 +308,11 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    const h = a.getAttribute('href').slice(1);
+    const h = norm(a.getAttribute('href').slice(1));
     if (a.classList.contains('back')) { e.preventDefault(); back(); return; }
     if (keys.includes(h)) {
       e.preventDefault();
-      if (intro.dataset.s !== 'in') enterNow();
+      if (intro.dataset.s !== 'in') enterNow(null);
       go(h, a);
     }
   });
@@ -227,14 +320,70 @@
     if (e.key === 'Escape' && cur) back();
   });
   function sync() {
-    const k = location.hash.slice(1).toLowerCase();
+    const k = norm(location.hash.slice(1));
     if (keys.includes(k)) { if (cur !== k) open(k); } else if (cur) { pushed = false; close(); }
   }
   window.addEventListener('popstate', sync);
   window.addEventListener('hashchange', sync);
 
+  /* ---------- inquiry form ---------- */
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const st = $('.st', form);
+      const btn = $('.send', form);
+      const done = () => {
+        st.className = 'st ok';
+        st.textContent = st.dataset.ok;
+        form.reset();
+        const box = $('.fromcalc');
+        if (box) box.hidden = true;
+        $('.calcsum', form).value = '';
+      };
+      if ($('.hp', form).checked) { done(); return; }
+      const rows = $$('.q', form).map((q) => {
+        const boxes = $$('input[type=checkbox]', q);
+        const v = boxes.length
+          ? boxes.filter((b) => b.checked).map((b) => b.value).join(', ')
+          : ($('input,select,textarea', q).value || '').trim();
+        return [q.dataset.label, v];
+      });
+      const sum = $('.calcsum', form).value;
+      if (sum) rows.push([T.calcLabel, sum]);
+      const subject = st.dataset.subj + ': ' + rows[0][1];
+      const key = form.dataset.key;
+      if (!key) {
+        const body = rows.map(([k, v]) => k + ': ' + (v || '-')).join('\n');
+        st.className = 'st';
+        st.textContent = st.dataset.mail;
+        location.href = 'mailto:' + form.dataset.to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        return;
+      }
+      const data = { access_key: key, subject: subject, from_name: T.from, botcheck: false };
+      if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rows[1][1])) data.email = rows[1][1];
+      rows.forEach(([k, v], i) => { data[(i < 10 ? (i + 1) + '. ' : '') + k] = v || '-'; });
+      btn.disabled = true;
+      st.className = 'st';
+      st.textContent = st.dataset.wait;
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.success) done(); else throw new Error('send failed');
+      } catch (err) {
+        st.className = 'st err';
+        st.textContent = st.dataset.err;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
   /* ---------- start ---------- */
-  const startKey = location.hash.slice(1).toLowerCase();
+  const startKey = norm(location.hash.slice(1));
   let seen = false;
   try { seen = sessionStorage.getItem('vi-in') === '1'; } catch (e) { /* ignore */ }
   if (keys.includes(startKey)) {
@@ -244,5 +393,9 @@
     stage('in');
   } else {
     stage('door');
+    if (reel && !reduce.matches) {
+      const p = reel.play();
+      if (p && p.catch) p.catch(() => { /* autoplay blocked, poster stays */ });
+    }
   }
 })();

@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VImpact Consult · Todor Nikolov · Business process automation</title>
+<meta name="claude:search" content="Website of a business process automation consultant. The visitor sees the office door with the round VImpact Consult logo and a time-savings calculator, knocks and walks in. Inside there is a 10-question form for a free consultation and a desk with glowing glass screens: reports, control and audit, invoices and SAF-T, AI adoption, Windows programs and Android apps, about me. English and Bulgarian.">
+<meta name="description" content="Process audits and automation of manual data entry and repetitive work: reports, invoices and SAF-T, control and audit, AI adoption. Custom Windows programs and Android apps. Based in Dobrich and Varna, Bulgaria.">
+<meta name="theme-color" content="#0B1A3A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="bg_BG">
+<meta property="og:title" content="VImpact Consult · Business process automation">
+<meta property="og:description" content="How much time automation will save you. Reports, invoices and SAF-T, control and audit, AI adoption. Custom programs and apps built for the client's needs.">
+<meta property="og:url" content="https://tanatos1987.github.io/vimpact-consult/en/">
+<meta property="og:image" content="https://tanatos1987.github.io/vimpact-consult/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A desk in an office with glass screens showing the VImpact Consult services">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tanatos1987.github.io/vimpact-consult/en/">
+<link rel="alternate" hreflang="bg" href="https://tanatos1987.github.io/vimpact-consult/">
+<link rel="alternate" hreflang="en" href="https://tanatos1987.github.io/vimpact-consult/en/">
+<link rel="alternate" hreflang="x-default" href="https://tanatos1987.github.io/vimpact-consult/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="preload" as="image" href="../img/door.jpg">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"VImpact Consult","url":"https://tanatos1987.github.io/vimpact-consult/en/","logo":"https://tanatos1987.github.io/vimpact-consult/img/logo.jpg","image":"https://tanatos1987.github.io/vimpact-consult/img/og.jpg","description":"Process audits, business process automation, AI adoption, custom programs and apps.","email":"vimpactconsultbg@protonmail.com","telephone":"+359896436950","areaServed":["Dobrich","Varna","Bulgaria"],"founder":{"@type":"Person","name":"Todor Nikolov","jobTitle":"Business process automation specialist"},"sameAs":["https://github.com/Tanatos1987","https://www.linkedin.com/in/todor-nikolov-2808b316b"]}</script>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to content</a>
+
+<div class="intro" data-s="door" aria-label="Office entrance">
+  <div class="dw">
+    <div class="stage">
+      <img class="i-door" src="../img/door.jpg" alt="A corridor with dark glass partitions and a wooden door with the VImpact Consult logo" width="1344" height="756">
+      <video class="i-reel" src="../video/vi-reel.mp4" poster="../img/vi-reel.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <img class="i-open" src="../img/door-open.jpg" alt="" width="1344" height="756">
+      <img class="i-room" src="../img/room.jpg" alt="" width="1344" height="756">
+      <button class="knock" type="button" aria-label="Knock on the VImpact Consult door and come in"><img src="../img/logo.jpg" alt="" width="393" height="393"></button>
+    </div>
+  </div>
+  <a class="lang" href="../" hreflang="bg" lang="bg">БГ</a>
+
+  <section class="calc" aria-labelledby="calc-h">
+    <h2 id="calc-h">How much time you will save</h2>
+    <p class="calc-in">Pick a task your company does by hand and how often it repeats.</p>
+    <label class="f">Task
+      <select id="c-type" class="fld">
+        <option value="fakturi" data-n="200" data-min="4" data-cut="80">Entering incoming invoices</option>
+        <option value="spravki" data-n="4" data-min="120" data-cut="85">Reports</option>
+        <option value="patni" data-n="60" data-min="5" data-cut="75">Checking trip logs and fuel</option>
+        <option value="ceni" data-n="80" data-min="6" data-cut="80">Checking prices on invoices</option>
+        <option value="saft" data-n="1" data-min="480" data-cut="60">Preparing SAF-T data</option>
+        <option value="web" data-n="4" data-min="165" data-cut="95">Data from a web system into Excel</option>
+        <option value="drugo" data-n="40" data-min="10" data-cut="60">Another repetitive task</option>
+      </select>
+    </label>
+    <div class="row2">
+      <label class="f">Times a month<input id="c-n" class="fld" type="number" min="0" max="100000" step="1" inputmode="numeric"></label>
+      <label class="f">Minutes each time<input id="c-min" class="fld" type="number" min="0" max="10000" step="1" inputmode="numeric"></label>
+    </div>
+    <div class="row2">
+      <label class="f">People doing it<input id="c-p" class="fld" type="number" min="1" max="500" step="1" value="1" inputmode="numeric"></label>
+      <label class="f">Hourly cost, €<input id="c-rate" class="fld" type="number" min="0" max="1000" step="0.5" inputmode="decimal" placeholder="optional"></label>
+    </div>
+    <table class="res" aria-live="polite">
+      <caption class="sr">Estimated time saved</caption>
+      <thead><tr><th scope="col">Period</th><th scope="col">Hours saved</th><th scope="col" class="eur">€ saved</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Week</th><td data-r="w"></td><td class="eur" data-e="w"></td></tr>
+        <tr><th scope="row">Month</th><td data-r="m"></td><td class="eur" data-e="m"></td></tr>
+        <tr><th scope="row">6 months</th><td data-r="h"></td><td class="eur" data-e="h"></td></tr>
+        <tr><th scope="row">Year</th><td data-r="y"></td><td class="eur" data-e="y"></td></tr>
+      </tbody>
+    </table>
+    <p class="calc-note" id="c-basis"></p>
+    <p class="calc-ex"><strong>An example from my work:</strong> moving data from a web system into Excel reports took 2.5 to 3 hours by hand. Now it takes under 3 minutes.</p>
+    <button class="cta go" type="button">Knock for a free consultation</button>
+  </section>
+
+  <p class="hint">Knock on the logo on the door to come in</p>
+  <button class="enter" type="button">Go straight in</button>
+</div>
+
+<main class="seat" id="desk">
+  <section class="scene" aria-label="The desk">
+    <div class="fit">
+      <div class="zm">
+        <img src="../img/desk.jpg" alt="A walnut desk in an office with glass partitions. Seven transparent screens glow above the desk." width="1344" height="756">
+        <div class="brand">
+          <img class="lg" src="../img/logo.jpg" alt="" width="393" height="393">
+          <div class="bt">
+            <span class="wm" aria-label="VImpact Consult"><b>VIM</b>PACT <small>CONSULT</small></span>
+            <span class="place">Todor Nikolov · Dobrich and Varna</span>
+          </div>
+        </div>
+        <div class="tr">
+          <a class="lang" href="../" hreflang="bg" lang="bg">БГ</a>
+          <a class="cta" href="#consultation">Free consultation</a>
+        </div>
+        <h1>Automation of manual data entry and repetitive work<span>Process audits, reports, invoices and SAF-T, control. Custom programs and apps built for the client's needs.</span></h1>
+
+        <a class="gl" href="#reports" style="left:22.7%;top:23.4%;width:19.6%;height:24.9%;--d:.15s"><b class="shim"></b><span class="pt"><strong>Reports</strong><span>Produced on a schedule, with data from several sources</span></span></a>
+        <a class="gl" href="#audit" style="left:43%;top:24.7%;width:16.4%;height:22.4%;--d:.27s"><b class="shim"></b><span class="pt"><strong>Control and audit</strong><span>Process and price audits, document checks, audit trail</span></span></a>
+        <a class="gl" href="#invoices" style="left:59.7%;top:25.8%;width:14.3%;height:20.2%;--d:.39s"><b class="shim"></b><span class="pt"><strong>Invoices and SAF-T</strong><span>Data extraction, import and SAF-T preparation</span></span></a>
+        <a class="gl" href="#ai" style="left:12.9%;top:51.9%;width:21.1%;height:28.8%;--d:.51s"><b class="shim"></b><span class="pt"><strong>AI adoption</strong><span>Claude and Gemini in daily work, data rules and team training</span></span></a>
+        <a class="gl" href="#windows" style="left:35%;top:50.3%;width:17.9%;height:25.5%;--d:.63s"><b class="shim"></b><span class="pt"><strong>Windows programs</strong><span>Custom programs and scripts built for the client's needs</span></span></a>
+        <a class="gl" href="#android" style="left:53.3%;top:48.9%;width:15.5%;height:22.9%;--d:.75s"><b class="shim"></b><span class="pt"><strong>Android apps</strong><span>Custom apps built for the client's needs</span></span></a>
+        <a class="gl" href="#about" style="left:68.9%;top:47.6%;width:13.6%;height:20.8%;--d:.87s"><b class="shim"></b><span class="pt"><strong>Todor Nikolov</strong><span>About me, CV, portfolio and contacts</span></span></a>
+
+        <a class="hs" href="#windows" style="left:63.9%;top:82.8%;width:28%;height:11.5%" aria-label="The laptop: Windows programs"><span class="tip"><strong>The laptop</strong>Windows programs</span></a>
+        <a class="hs" href="#android" style="left:47.5%;top:89.9%;width:13%;height:8%" aria-label="The phone: Android apps"><span class="tip"><strong>The phone</strong>Android apps</span></a>
+        <a class="hs" href="#consultation" style="left:81%;top:75.2%;width:9.2%;height:11.5%;border-radius:40%" aria-label="A cup of coffee: free consultation"><span class="tip"><strong>A cup of coffee</strong>Free 30-minute consultation</span></a>
+        <span class="note">Pick a screen</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mob" aria-label="Home">
+    <div class="brand">
+      <img class="lg" src="../img/logo.jpg" alt="" width="393" height="393">
+      <div class="bt">
+        <span class="wm" aria-label="VImpact Consult"><b>VIM</b>PACT <small>CONSULT</small></span>
+        <span class="place">Todor Nikolov · Dobrich and Varna</span>
+      </div>
+      <a class="lang" href="../" hreflang="bg" lang="bg">БГ</a>
+    </div>
+    <h1>Automation of manual data entry and repetitive work</h1>
+    <p class="lead">My name is Todor Nikolov. I audit company processes and automate reports, invoice processing, SAF-T data preparation and control checks. I build custom programs and apps for each client's needs.</p>
+    <a class="cta" href="#consultation">Free 30-minute consultation</a>
+    <nav class="cards" aria-label="Services">
+      <a class="mc" href="#reports" style="--glow:rgba(200,90,80,.22)"><strong>Reports</strong><span>Produced on a schedule, with data from several sources</span></a>
+      <a class="mc" href="#audit" style="--glow:rgba(90,130,210,.24)"><strong>Control and audit</strong><span>Process and price audits, document checks, audit trail</span></a>
+      <a class="mc" href="#invoices" style="--glow:rgba(100,180,120,.22)"><strong>Invoices and SAF-T</strong><span>Data extraction, import and SAF-T preparation</span></a>
+      <a class="mc" href="#ai" style="--glow:rgba(175,175,175,.2)"><strong>AI adoption</strong><span>Claude and Gemini in daily work, data rules and training</span></a>
+      <a class="mc" href="#windows" style="--glow:rgba(220,170,80,.22)"><strong>Windows programs</strong><span>Custom programs and scripts built for the client's needs</span></a>
+      <a class="mc" href="#android" style="--glow:rgba(210,120,80,.22)"><strong>Android apps</strong><span>Custom apps built for the client's needs</span></a>
+      <a class="mc" href="#about" style="--glow:rgba(210,190,150,.22)"><strong>Todor Nikolov</strong><span>About me, CV, portfolio and contacts</span></a>
+      <a class="mc" href="#consultation" style="--glow:rgba(80,140,230,.3)"><strong>Free consultation</strong><span>10 questions about the processes in your company</span></a>
+    </nav>
+  </section>
+</main>
+
+<div class="dlg" id="dlg">
+<img class="bgi" src="../img/desk-blur.jpg" alt="" loading="lazy">
+
+<article class="gp" id="reports" data-k="reports" data-ch="Reports" data-title="Reports" style="--glow:rgba(200,90,80,.22);--bar:#D98278" aria-labelledby="h-reports">
+  <div class="fl">
+    <a class="back" href="#desk">← Back to the desk</a>
+    <p class="badge"><span>Reports</span></p>
+    <h2 id="h-reports" tabindex="-1">Automated reports</h2>
+    <p class="in">Reports that are put together by hand today are produced on a schedule. The program pulls the data from its sources, processes it and prepares the report in the format you already use.</p>
+    <nav class="mn" aria-label="Other screens"></nav>
+  </div>
+  <div class="pa">
+    <div class="tabs" role="tablist" aria-label="Examples"></div>
+    <div class="tp" data-tab="Report from several spreadsheets">
+      <h3 class="only-nojs">Report from several spreadsheets</h3>
+      <ol class="flow">
+        <li class="inp"><small>Input</small><strong>Excel files from different sources</strong></li>
+        <li><small>Step 1 · Collect</small>The files are picked up automatically from a folder or an email inbox.</li>
+        <li><small>Step 2 · Check</small>Differences and missing data are flagged.</li>
+        <li><small>Step 3 · Report</small>A table with a short summary is produced.</li>
+        <li class="out"><small>Result</small><strong>A finished report every day at a set time</strong></li>
+      </ol>
+    </div>
+    <div class="tp" data-tab="Monthly report">
+      <h3 class="only-nojs">Monthly report</h3>
+      <ol class="flow">
+        <li class="inp"><small>Input</small><strong>Data from the accounting program and the warehouse</strong></li>
+        <li><small>Step 1 · Extract</small>The data for the period is extracted automatically.</li>
+        <li><small>Step 2 · Calculate</small>Totals and variances against the previous month and the budget.</li>
+        <li><small>Step 3 · Format</small>Tables and charts for management.</li>
+        <li class="out"><small>Result</small><strong>A monthly report ready on the first day of the month</strong></li>
+      </ol>
+    </div>
+    <div class="tp" data-tab="Receivables">
+      <h3 class="only-nojs">Receivables</h3>
+      <ol class="flow">
+        <li class="inp"><small>Input</small><strong>Issued invoices and bank payments</strong></li>
+        <li><small>Step 1 · Match</small>Each payment is linked to the invoice it pays.</li>
+        <li><small>Step 2 · Overdue</small>Unpaid and overdue invoices are flagged.</li>
+        <li><small>Step 3 · Reminders</small>Letters to customers are prepared. You approve before anything is sent.</li>
+        <li class="out"><small>Result</small><strong>A list of receivables and ready reminders</strong></li>
+      </ol>
+    </div>
+    <a class="next" href="#audit">Next screen: Control and audit</a>
+  </div>
+</article>
+
+<article class="gp" id="audit" data-k="audit" data-ch="Audit" data-title="Control and audit" style="--glow:rgba(90,130,210,.24);--bar:#8FA9E0" aria-labelledby="h-audit">
+  <div class="fl">
+    <a class="back" href="#desk">← Back to the desk</a>
+    <p class="badge"><span>Control and audit</span></p>
+    <h2 id="h-audit" tabindex="-1">Process audits and control</h2>
+    <p class="in">A process audit shows where time is lost and where control is missing. After that, control checks run automatically on every new document. Every check leaves an audit trail: the data source, the result and who approved the correction.</p>
+    <nav class="mn" aria-label="Other screens"></nav>
+  </div>
+  <div class="pa">
+    <div class="tabs" role="tablist" aria-label="Checks"></div>
+    <div class="tp" data-tab="Process audit">
+      <h3 class="only-nojs">Process audit</h3>
+      <ol class="steps">
+        <li><div><strong>How the work is done today</strong><span>I talk to the people who do the work and see which documents and programs they use.</span></div></li>
+        <li><div><strong>Process map</strong><span>I describe the steps, the time each one takes and where hours are lost or errors creep in.</span></div></li>
+        <li><div><strong>Control points</strong><span>I check where an approval, a check or a record of who did what is missing.</span></div></li>
+        <li><div><strong>Report with recommendations</strong><span>Proposals ranked by how much time and money each one saves, with an estimate of timing and cost.</span></div></li>
+      </ol>
+      <p class="note2">The audit can be a service on its own or the first step before automation.</p>
+    </div>
+    <div class="tp" data-tab="Price audit">
+      <h3 class="only-nojs">Price audit</h3>
+      <p class="lbl">Example with made-up data</p>
+      <div class="tbl" role="table" aria-label="Example of a price audit on an invoice">
+        <div class="r h" role="row"><span role="columnheader">Invoice line</span><span role="columnheader">Contract</span><span role="columnheader">Invoice</span><span role="columnheader">Difference</span></div>
+        <div class="r" role="row"><span role="cell">Cable 3×2.5 mm², 500 m</span><span role="cell">€1.20/m</span><span role="cell">€1.32/m</span><span role="cell" class="bad">+€60.00</span></div>
+        <div class="r" role="row"><span role="cell">Work gloves, 40 pairs</span><span role="cell">€2.40</span><span role="cell">€2.40</span><span role="cell" class="ok">€0.00</span></div>
+        <div class="r" role="row"><span role="cell">Transport</span><span role="cell">€45.00</span><span role="cell">€58.00</span><span role="cell" class="bad">+€13.00</span></div>
+      </div>
+      <p class="sum">Overpaid on this invoice: €73.00</p>
+      <ol class="steps" style="margin-top:16px">
+        <li><div><strong>Agreed prices</strong><span>From the contract, the price list or your own spreadsheet.</span></div></li>
+        <li><div><strong>Invoices</strong><span>Automatically from email or from a folder.</span></div></li>
+        <li><div><strong>Check</strong><span>Price and quantity for every invoice line.</span></div></li>
+        <li><div><strong>Variances</strong><span>A list of overpaid amounts to claim back from the supplier.</span></div></li>
+      </ol>
+    </div>
+    <div class="tp" data-tab="Trip logs and fuel">
+      <h3 class="only-nojs">Trip logs and fuel</h3>
+      <ol class="flow">
+        <li class="inp"><small>Input</small><strong>Trip logs, fuel receipts and odometer readings</strong></li>
+        <li><small>Step 1 · Extract</small>Data from the trip logs and the fuel receipts: date, vehicle, litres, amount.</li>
+        <li><small>Step 2 · Cross-check</small>Refuelling is checked against the trip logs, the distance driven and the consumption norm.</li>
+        <li><small>Step 3 · Variances</small>A list of mismatches, for example refuelling without a trip log or consumption above the norm.</li>
+        <li class="out"><small>Result</small><strong>Checked trip logs and a variance report</strong></li>
+      </ol>
+    </div>
+    <div class="tp" data-tab="Audit trail">
+      <h3 class="only-nojs">Audit trail</h3>
+      <p class="lbl">In the programs I build</p>
+      <ol class="steps">
+        <li><div><strong>Link to the original</strong><span>Every line in a report leads back to the document it came from.</span></div></li>
+        <li><div><strong>Record of checks</strong><span>Every automatic check records the date, the rule and the result.</span></div></li>
+        <li><div><strong>Record of corrections</strong><span>Every manual correction records who changed what and when.</span></div></li>
+        <li><div><strong>History without deletion</strong><span>Records are never deleted. They can only be added to.</span></div></li>
+      </ol>
+    </div>
+    <a class="next" href="#invoices">Next screen: Invoices and SAF-T</a>
+  </div>
+</article>
+
+<article class="gp" id="invoices" data-k="invoices" data-ch="Invoices" data-title="Invoices and SAF-T" style="--glow:rgba(100,180,120,.22);--bar:#8CCB9A" aria-labelledby="h-invoices">
+  <div class="fl">
+    <a class="back" href="#desk">← Back to the desk</a>
+    <p class="badge"><span>Invoices and SAF-T</span></p>
+    <h2 id="h-invoices" tabindex="-1">Invoice processing and SAF-T</h2>
+    <p class="in">Incoming invoices, whether emailed, in PDF or scanned, are processed without manual entry. The data is extracted, checked and prepared for import into the accounting program. I also prepare company data for SAF-T, the standard audit file required in Bulgaria.</p>
+    <nav class="mn" aria-label="Other screens"></nav>
+  </div>
+  <div class="pa">
+    <div class="tabs" role="tablist" aria-label="Examples"></div>
+    <div class="tp" data-tab="Incoming invoices">
+      <h3 class="only-nojs">Incoming invoices</h3>
+      <ol class="flow">
+        <li class="inp"><small>Input</small><strong>An invoice as a PDF, photo or scan</strong></li>
+        <li><small>Step 1 · Extract</small>Supplier, company ID, number, date, lines, totals and VAT.</li>
+        <li><small>Step 2 · Check</small>Totals add up, company and VAT numbers are valid, duplicates are caught.</li>
+        <li><small>Step 3 · Import</small>An import file for the accounting program. You review and approve.</li>
+        <li class="out"><small>Result</small><strong>The data is in the accounting program without manual entry</strong></li>
+      </ol>
+    </div>
+    <div class="tp" data-tab="SAF-T">
+      <h3 class="only-nojs">SAF-T</h3>
+      <ol class="steps">
+        <li><div><strong>Chart of accounts</strong><span>Mapping of the company's accounts to the standard accounts of the tax authority. The table is approved once and used every month.</span></div></li>
+        <li><div><strong>Business partners</strong><span>Finding missing company and VAT numbers, duplicate partners and wrong countries.</span></div></li>
+        <li><div><strong>Invoices line by line</strong><span>Extracting every line of the purchase invoices: item, quantity, unit and price.</span></div></li>
+        <li><div><strong>Check before filing</strong><span>Balances are checked against the trial balance and invoices against the VAT ledgers, and empty mandatory fields are found.</span></div></li>
+      </ol>
+      <p class="note2">The file for the tax authority is generated by the accounting software. My job is to make sure the data in it is correct. Nothing is filed without a person checking it.</p>
+    </div>
+    <div class="tp" data-tab="Customs documents">
+      <h3 class="only-nojs">Customs documents</h3>
+      <ol class="flow">
+        <li class="inp"><small>Input</small><strong>A 40-line PDF invoice and a packing list</strong></li>
+        <li><small>Step 1 · Extract</small>Every line with its code, quantity and weight.</li>
+        <li><small>Step 2 · Group</small>Lines with the same code and origin are merged.</li>
+        <li><small>Step 3 · Check</small>Weights and totals are checked against the documents.</li>
+        <li class="out"><small>Result</small><strong>The goods items for the customs declaration</strong></li>
+      </ol>
+    </div>
+    <a class="next" href="#ai">Next screen: AI adoption</a>
+  </div>
+</article>
+
+<article class="gp" id="ai" data-k="ai" data-ch="AI" data-title="AI adoption" style="--glow:rgba(175,175,175,.2);--bar:#BDBDBD" aria-labelledby="h-ai">
+  <div class="fl">
+    <a class="back" href="#desk">← Back to the desk</a>
+    <p class="badge"><span>AI adoption</span></p>
+    <h2 id="h-ai" tabindex="-1">Bringing AI into the company</h2>
+    <p class="in">I bring Claude or Gemini into the company's daily work and train the staff. Before we start, we decide which data may be processed with AI and which stays inside the company.</p>
+    <nav class="mn" aria-label="Other screens"></nav>
+  </div>
+  <div class="pa">
+    <ol class="steps">
+      <li><div><strong>Setup</strong><span>Accounts and settings that fit the company's work.</span></div></li>
+      <li><div><strong>Data rules</strong><span>Written rules on which documents may be processed with AI and which may not.</span></div></li>
+      <li><div><strong>Training</strong><span>Hands-on training for the team with the company's real documents.</span></div></li>
+      <li><div><strong>Handbook</strong><span>A handbook with ready instructions for the team's repetitive tasks.</span></div></li>
+      <li><div><strong>Support</strong><span>Help and adjustments after the rollout.</span></div></li>
+    </ol>
+    <a class="next" href="#windows">Next screen: Windows programs</a>
+  </div>
+</article>
+
+<article class="gp" id="windows" data-k="windows" data-ch="Windows" data-title="Windows programs" style="--glow:rgba(220,170,80,.22);--bar:#E6BE6E" aria-labelledby="h-windows">
+  <div class="fl">
+    <a class="back" href="#desk">← Back to the desk</a>
+    <p class="badge"><span>Programs</span></p>
+    <h2 id="h-windows" tabindex="-1">Custom Windows programs</h2>
+    <p class="in">I build custom programs and scripts for the client's needs when off-the-shelf tools don't cover the task. When needed, the program runs entirely on the company's own computers and sends no data outside.</p>
+    <p class="in">Some projects are private because they were built for a specific company. Here you can read what they do, without any company data.</p>
+    <nav class="mn" aria-label="Other screens"></nav>
+  </div>
+  <div class="pa">
+    <p class="lbl">Portfolio</p>
+    <div class="cards2">
+      <div><em>Invoices</em><strong>Invoiceflow</strong><span>Reads invoices and delivery notes, scanned or electronic, checks the details and totals and produces an import file for the accounting program. Runs locally.</span><span class="lk"><a href="https://github.com/Tanatos1987/Invoiceflow" rel="noopener" target="_blank">Overview on GitHub</a></span></div>
+      <div><em>Financial analysis</em><strong>Valuation model from trial balances</strong><span>Reads several years of trial balances and builds an Excel dashboard, a discounted cash flow valuation and an audit report.</span><span class="lk"><a href="https://github.com/Tanatos1987/DCF-Excel-" rel="noopener" target="_blank">GitHub</a></span></div>
+      <div><em>Customs</em><strong>Customs assistant</strong><span>From the shipment documents to a checked XML file for the customs declaration. In development.</span><span class="pv">Private project, code not public</span></div>
+      <div><em>Reports</em><strong>Annual purchases report by item</strong><span>Turns two Excel exports from the accounting program into a 10-sheet report with formulas: quantities and prices by item and supplier, a comparison of two years and the change in prices.</span><span class="pv">Private project, code not public</span></div>
+      <div><em>Control and audit</em><strong>Daily cost per person control</strong><span>Cleans the daily cost data, calculates the total, average and median cost per person, compares weekdays with weekends and flags days with a deviation above 30% in four levels. The result is a ready Excel report.</span><span class="pv">Private project, code not public</span></div>
+      <div><em>Automation</em><strong>Web system data robot</strong><span>Logs into the management web system, downloads the operational and financial data and fills in the Excel reports. A process that takes 2.5 to 3 hours by hand finishes in under 3 minutes.</span><span class="pv">Private project, code not public</span></div>
+      <div><em>Documents for AI</em><strong>DocuFlatten</strong><span>Turns PDF and Excel files into clean text for Claude projects, with as few tokens as possible and no data loss. Reads every sheet, keeps numbers in financial format and splits large files into parts.</span><span class="pv">Private project, code not public</span></div>
+      <div><em>Warehouse</em><strong>Stock and sales for a small business</strong><span>Items, stock, purchases, sales, suppliers and customers, in Bulgarian and English.</span><span class="lk"><a href="https://github.com/Tanatos1987/Wherehouse-app" rel="noopener" target="_blank">GitHub</a></span></div>
+      <div><em>Documents</em><strong>CV Studio</strong><span>A program for CVs and cover letters in Bulgarian and English. There is also an Android version.</span><span class="lk"><a href="https://github.com/Tanatos1987/CVStudio" rel="noopener" target="_blank">GitHub</a></span></div>
+      <div><em>Learning</em><strong>Py Studio PRO</strong><span>Step-by-step programming lessons: 3 courses and 34 lessons.</span><span class="lk"><a href="https://github.com/Tanatos1987/Py-Studio-PRO" rel="noopener" target="_blank">GitHub</a></span></div>
+      <div><em>Utilities</em><strong>Desktop organiser</strong><span>Automatically sorts the files on the Windows desktop by type and date.</span><span class="lk"><a href="https://github.com/Tanatos1987/win-desktop-cleaner" rel="noopener" target="_blank">GitHub</a></span></div>
+    </div>
+    <a class="next" href="#android">Next screen: Android apps</a>
+  </div>
+</article>
+
+<article class="gp" id="android" data-k="android" data-ch="Android" data-title="Android apps" style="--glow:rgba(210,120,80,.22);--bar:#DE916B" aria-labelledby="h-android">
+  <div class="fl">
+    <a class="back" href="#desk">← Back to the desk</a>
+    <p class="badge"><span>Mobile apps</span></p>
+    <h2 id="h-android" tabindex="-1">Custom Android apps</h2>
+    <p class="in">I build custom Android apps for the client's needs and publish them on Google Play. The apps below are my own.</p>
+    <nav class="mn" aria-label="Other screens"></nav>
+  </div>
+  <div class="pa">
+    <p class="lbl">Portfolio</p>
+    <div class="cards2">
+      <div class="app"><img src="../img/rsd-kamerite.jpg" alt="A frame from the RSD ad" width="78" height="139" loading="lazy"><div style="display:flex;flex-direction:column;gap:5px;min-width:0"><em>Google Play</em><strong>RSD: Hidden Camera Detector</strong><span>Check a hotel room or a rented flat for hidden cameras and Bluetooth trackers with your phone.</span><span class="lk"><a href="https://play.google.com/store/apps/details?id=com.rsd.realspydetector" rel="noopener" target="_blank">Google Play</a><a href="https://tanatos1987.github.io/rsd-hidden-camera-detector/" rel="noopener" target="_blank">Website</a></span></div></div>
+      <div class="app"><img src="../img/azqm-makrosi.jpg" alt="A frame from the Azqm ad" width="78" height="139" loading="lazy"><div style="display:flex;flex-direction:column;gap:5px;min-width:0"><em>Google Play</em><strong>Azqm: calories and diet plans</strong><span>Counts calories, knows Bulgarian dishes and works without an account.</span><span class="lk"><a href="https://play.google.com/store/apps/details?id=com.tanatos.azqm" rel="noopener" target="_blank">Google Play</a><a href="https://github.com/Tanatos1987/Azqm" rel="noopener" target="_blank">GitHub</a></span></div></div>
+      <div><em>In testing</em><strong>ZnaiKo</strong><span>A virtual pet for children that is also an AI assistant on the phone.</span><span class="lk"><a href="https://github.com/Tanatos1987/Talkto" rel="noopener" target="_blank">GitHub</a></span></div>
+      <div><em>Documents</em><strong>CV Studio for Android</strong><span>The same CV program, on the phone.</span><span class="lk"><a href="https://github.com/Tanatos1987/CVStudio" rel="noopener" target="_blank">GitHub</a></span></div>
+    </div>
+    <a class="next" href="#about">Next screen: Todor Nikolov</a>
+  </div>
+</article>
+
+<article class="gp" id="about" data-k="about" data-ch="About me" data-title="Todor Nikolov" style="--glow:rgba(210,190,150,.22);--bar:#DCC79F" aria-labelledby="h-about">
+  <div class="fl">
+    <a class="back" href="#desk">← Back to the desk</a>
+    <p class="badge"><span>About me and contacts</span></p>
+    <h2 id="h-about" tabindex="-1">Todor Nikolov</h2>
+    <p class="in">Business process automation specialist. I audit company processes and automate manual data entry and repetitive work. The first consultation is free and takes about 30 minutes.</p>
+    <a class="cta sm" href="#consultation">Send an enquiry</a>
+    <nav class="mn" aria-label="Other screens"></nav>
+  </div>
+  <div class="pa">
+    <section aria-label="Contacts">
+      <div class="contact">
+        <strong style="font-size:16px">Free consultation, about 30 minutes</strong>
+        <a href="mailto:vimpactconsultbg@protonmail.com">vimpactconsultbg@protonmail.com</a>
+        <a href="tel:+359896436950">+359 896 436 950</a>
+        <a href="https://github.com/Tanatos1987" rel="noopener" target="_blank">github.com/Tanatos1987</a>
+        <a href="https://www.linkedin.com/in/todor-nikolov-2808b316b" rel="noopener" target="_blank">LinkedIn</a>
+        <span>Meetings and calls by appointment.</span>
+        <span>Todor Mariyanov Nikolov, self-employed, BULSTAT 181722876, Dobrich, Bulgaria. Not registered for VAT.</span>
+      </div>
+    </section>
+    <section>
+      <p class="lbl">What I do</p>
+      <div class="about">
+        <p>I help companies stop entering data by hand and automate the repetitive work in finance, accounting and administration.</p>
+        <p>For more than 13 years I was a senior inspector at the Bulgarian Customs Agency, checking documents, goods and shipments under Bulgarian and EU law. Since February 2026 I have been responsible for internal audit and financial control at two companies in Varna. Every report there that is done by hand each month, I turn into a program and check its output against the source documents before it goes into use.</p>
+        <p>With clients I start with a process audit. I look at how the work is done, find the steps that take the most hours and propose solutions ranked by how much time and money each one saves. Then I put the chosen solution in place, set up the AI tools and train the team.</p>
+        <p>I test every solution on real data before anyone relies on it, and every program keeps a record of who changed what.</p>
+      </div>
+      <ul class="do">
+        <li>Process audits: how the work is done, where time is lost and where control is missing.</li>
+        <li>Automation of manual data entry and repetitive work.</li>
+        <li>Reports on a schedule, with data from accounting, the warehouse and other systems.</li>
+        <li>Incoming invoice processing, SAF-T data preparation and checks.</li>
+        <li>Control: price audits against contracts, trip log and fuel checks, cross-checks of documents and an audit trail.</li>
+        <li>Bringing Claude and Gemini into the company, data rules and team training.</li>
+        <li>Custom Windows programs and Android apps built for the client's needs.</li>
+      </ul>
+    </section>
+    <section>
+      <p class="lbl">CV</p>
+      <ol class="cv">
+        <li><small>since February 2026</small><strong>Internal audit and financial control</strong><span>Responsible for internal audit and financial control at two companies in Varna. When a report is done by hand every month, I build a program for it and check the output against the source documents before it goes into use.</span></li>
+        <li><small>2026 – present</small><strong>VImpact Consult, consultant</strong><span>Process audits, business process automation, AI adoption, custom programs and apps built for the client's needs.</span></li>
+        <li><small>2012 – 2026</small><strong>Senior inspector, Bulgarian Customs Agency, Varna Customs</strong><span>More than 13 years of checking documents, goods and shipments under Bulgarian and EU law, in every department of the customs office.</span></li>
+        <li><small>2010 – 2012</small><strong>Financial expert, sales consultant</strong><span>Financial analysis, then sales and customer work.</span></li>
+        <li><small>2011 – 2012</small><strong>Master's degree in Financial Management</strong><span>D. A. Tsenov Academy of Economics, Svishtov</span></li>
+        <li><small>2006 – 2010</small><strong>Bachelor's degree in Finance</strong><span>D. A. Tsenov Academy of Economics, Svishtov</span></li>
+        <li><small>2021 – 2023</small><strong>Training</strong><span>Cybersecurity and ethical hacking (Cisco Networking Academy), Python basics and software testing (SoftUni), new technologies in management: artificial intelligence and machine learning (Institute of Public Administration).</span></li>
+        <li><small>Languages</small><strong>Bulgarian and English</strong><span>Bulgarian native, English very good.</span></li>
+      </ol>
+    </section>
+    <section>
+      <p class="lbl">How we work together</p>
+      <ol class="steps">
+        <li><div><strong>Consultation</strong><span>30 minutes, free. We talk through your current processes.</span></div></li>
+        <li><div><strong>Process audit and offer</strong><span>I review the process and send you a proposal with a price and a timeline.</span></div></li>
+        <li><div><strong>Build</strong><span>Development and testing with your real data.</span></div></li>
+        <li><div><strong>Support</strong><span>Changes when the processes in the company change.</span></div></li>
+      </ol>
+    </section>
+    <section>
+      <p class="lbl">Video</p>
+      <div class="clips">
+        <figure class="wide"><video controls preload="none" playsinline poster="../img/vi-reel.jpg" src="../video/vi-reel.mp4"></video><figcaption>VImpact Consult: business process optimisation</figcaption></figure>
+        <figure><video controls preload="none" playsinline poster="../img/vi-faktura.jpg" src="../video/vi-faktura.mp4"></video><figcaption>VImpact: the big invoice (in Bulgarian)</figcaption></figure>
+        <figure><video controls preload="none" playsinline poster="../img/vi-dokumenti.jpg" src="../video/vi-dokumenti.mp4"></video><figcaption>VImpact: where the documents go (in Bulgarian)</figcaption></figure>
+        <figure><video controls preload="none" playsinline poster="../img/rsd-kamerite.jpg" src="../video/rsd-kamerite.mp4"></video><figcaption>RSD: where cameras hide</figcaption></figure>
+        <figure><video controls preload="none" playsinline poster="../img/azqm-makrosi.jpg" src="../video/azqm-makrosi.mp4"></video><figcaption>Azqm: macros on one screen</figcaption></figure>
+      </div>
+    </section>
+    <a class="next" href="#consultation">Next screen: Free consultation</a>
+  </div>
+</article>
+
+<article class="gp" id="consultation" data-k="consultation" data-ch="Consultation" data-title="Free consultation" style="--glow:rgba(80,140,230,.28);--bar:#5FA0EA" aria-labelledby="h-consultation">
+  <div class="fl">
+    <a class="back" href="#desk">← To the desk and services</a>
+    <p class="badge"><span>Free consultation</span></p>
+    <h2 id="h-consultation" tabindex="-1">Automation enquiry</h2>
+    <p class="in">Answer 10 questions about the processes in your company. I will read your answers and get in touch to arrange a free consultation of about 30 minutes.</p>
+    <div class="fromcalc" hidden><p class="lbl">From the calculator</p><p class="fc"></p></div>
+    <p class="in sm2">If you prefer to talk, call <a href="tel:+359896436950">+359 896 436 950</a> or write to <a href="mailto:vimpactconsultbg@protonmail.com">vimpactconsultbg@protonmail.com</a>.</p>
+    <nav class="mn" aria-label="Other screens"></nav>
+  </div>
+  <div class="pa">
+    <form class="inq" id="inq" action="mailto:vimpactconsultbg@protonmail.com" method="post" enctype="text/plain" data-key="" data-to="vimpactconsultbg@protonmail.com">
+      <div class="q" data-label="Name and company"><label for="q1"><span class="n">1</span>Name and company</label><input class="fld" id="q1" name="Name and company" type="text" autocomplete="name" required maxlength="160"></div>
+      <div class="q" data-label="Email or phone"><label for="q2"><span class="n">2</span>Email or phone number</label><input class="fld" id="q2" name="Email or phone" type="text" autocomplete="email" required maxlength="160"></div>
+      <div class="q" data-label="Line of business"><label for="q3"><span class="n">3</span>What does your company do</label><input class="fld" id="q3" name="Line of business" type="text" maxlength="200" placeholder="e.g. wholesale, accounting firm, transport"></div>
+      <div class="q" data-label="People working with documents"><label for="q4"><span class="n">4</span>How many people work with documents and data</label>
+        <select class="fld" id="q4" name="People working with documents"><option value="">Choose</option><option>1</option><option>2 to 5</option><option>6 to 15</option><option>16 to 50</option><option>more than 50</option></select></div>
+      <fieldset class="q" data-label="Tasks to automate"><legend><span class="n">5</span>Which tasks would you like to automate</legend>
+        <div class="chk">
+          <label><input type="checkbox" name="Tasks" value="Entering invoices" data-id="fakturi">Entering invoices</label>
+          <label><input type="checkbox" name="Tasks" value="Reports" data-id="spravki">Reports</label>
+          <label><input type="checkbox" name="Tasks" value="SAF-T" data-id="saft">SAF-T</label>
+          <label><input type="checkbox" name="Tasks" value="Trip logs and fuel" data-id="patni">Trip logs and fuel</label>
+          <label><input type="checkbox" name="Tasks" value="Price checks" data-id="ceni">Price checks</label>
+          <label><input type="checkbox" name="Tasks" value="Document checks" data-id="dokumenti">Document checks</label>
+          <label><input type="checkbox" name="Tasks" value="Data from web systems" data-id="web">Data from web systems</label>
+          <label><input type="checkbox" name="Tasks" value="Emails and letters" data-id="mail">Emails and letters</label>
+          <label><input type="checkbox" name="Tasks" value="Process audit" data-id="oditp">Process audit</label>
+          <label><input type="checkbox" name="Tasks" value="Other" data-id="drugo">Other</label>
+        </div>
+      </fieldset>
+      <div class="q" data-label="Hours a week"><label for="q6"><span class="n">6</span>How many hours a week do these tasks take</label>
+        <select class="fld" id="q6" name="Hours a week"><option value="">Choose</option><option>under 5</option><option>5 to 10</option><option>10 to 20</option><option>20 to 40</option><option>more than 40</option></select></div>
+      <div class="q" data-label="Programs in use"><label for="q7"><span class="n">7</span>Which programs do you use</label><input class="fld" id="q7" name="Programs in use" type="text" maxlength="200" placeholder="accounting program, warehouse, Excel, web system"></div>
+      <fieldset class="q" data-label="Where the data comes from"><legend><span class="n">8</span>Where does the data come from</legend>
+        <div class="chk">
+          <label><input type="checkbox" name="Sources" value="PDF files">PDF files</label>
+          <label><input type="checkbox" name="Sources" value="Paper and scans">Paper and scans</label>
+          <label><input type="checkbox" name="Sources" value="Email">Email</label>
+          <label><input type="checkbox" name="Sources" value="Web system">Web system</label>
+          <label><input type="checkbox" name="Sources" value="Excel">Excel</label>
+          <label><input type="checkbox" name="Sources" value="Accounting or warehouse program">Accounting or warehouse program</label>
+        </div>
+      </fieldset>
+      <div class="q" data-label="Biggest obstacle"><label for="q9"><span class="n">9</span>What slows you down the most right now</label><textarea class="fld" id="q9" name="Biggest obstacle" rows="3" maxlength="1500"></textarea></div>
+      <div class="q" data-label="Good day and time"><label for="q10"><span class="n">10</span>A good day and time for a call</label><input class="fld" id="q10" name="Good day and time" type="text" maxlength="160" placeholder="e.g. Tuesday after 2 pm, Bulgarian time"></div>
+      <input type="hidden" name="Calculator" class="calcsum" value="">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" required><span>I agree that my data may be used to answer this enquiry and to prepare an offer.</span></label>
+      <p class="priv">The data controller is Todor Mariyanov Nikolov, BULSTAT 181722876. I keep the data only as long as needed for the answer and the offer. You can ask me to delete it at any time at vimpactconsultbg@protonmail.com.</p>
+      <button class="cta send" type="submit">Send the enquiry</button>
+      <p class="st" role="status" aria-live="polite" data-ok="Thank you. Your enquiry has been sent and I will get back to you at the email or phone number you gave." data-err="The enquiry could not be sent. Please write to vimpactconsultbg@protonmail.com or call +359 896 436 950." data-mail="Your email app is opening with the message filled in. Press Send there." data-wait="Sending…" data-subj="Website enquiry"></p>
+    </form>
+    <a class="next" href="#reports">Next screen: Reports</a>
+  </div>
+</article>
+</div>
+
+<footer>
+  <span>Todor Mariyanov Nikolov · VImpact Consult · self-employed, BULSTAT 181722876 · Dobrich, Bulgaria · not registered for VAT<br>Meetings by appointment, in Dobrich, Varna and online</span>
+  <span class="links"><a href="mailto:vimpactconsultbg@protonmail.com">vimpactconsultbg@protonmail.com</a><a href="tel:+359896436950">+359 896 436 950</a><a href="https://github.com/Tanatos1987" rel="noopener" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/todor-nikolov-2808b316b" rel="noopener" target="_blank">LinkedIn</a><a href="../" hreflang="bg" lang="bg">Български</a><span>The photos and videos on this site were made with AI.</span></span>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
