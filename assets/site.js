@@ -218,7 +218,7 @@
     im.width = 1344;
     im.height = 756;
     mz.appendChild(im);
-    $$('.gl', scene).forEach((g) => mz.appendChild(g.cloneNode(true)));
+    $$('.gl, .hs', scene).forEach((g) => mz.appendChild(g.cloneNode(true)));
     md.appendChild(mz);
     $('h1', mob).after(md);
   }
