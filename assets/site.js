@@ -43,6 +43,38 @@
   let t1 = 0;
   let t2 = 0;
 
+  /* ---------- cookies: ask first, load Google Fonts and remember the visit only after "accept" ---------- */
+  const CK = 'vi-consent';
+  const ck = $('#ck');
+  let consent = null;
+  try { consent = localStorage.getItem(CK); } catch (e) { /* storage blocked */ }
+  function loadFonts() {
+    if ($('#gf')) return;
+    const l = document.createElement('link');
+    l.id = 'gf';
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap';
+    document.head.appendChild(l);
+  }
+  function setConsent(v) {
+    consent = v;
+    try { localStorage.setItem(CK, v); } catch (e) { /* storage blocked */ }
+    if (ck) ck.hidden = true;
+    if (v === 'yes') loadFonts();
+    else { try { sessionStorage.removeItem('vi-in'); } catch (e) { /* ignore */ } }
+  }
+  if (consent === 'yes') loadFonts();
+  else if (consent !== 'no' && ck) ck.hidden = false;
+  if (ck) {
+    $('.ck-yes', ck).addEventListener('click', () => setConsent('yes'));
+    $('.ck-no', ck).addEventListener('click', () => setConsent('no'));
+  }
+  $$('.ck-open').forEach((b) => b.addEventListener('click', () => {
+    if (!ck) return;
+    ck.hidden = false;
+    $('.ck-yes', ck).focus();
+  }));
+
   /* ---------- calculator ---------- */
   const cType = $('#c-type');
   const cN = $('#c-n');
@@ -118,7 +150,7 @@
       seatDown();
       intro.setAttribute('aria-hidden', 'true');
       if (reel) reel.pause();
-      try { sessionStorage.setItem('vi-in', '1'); } catch (e) { /* private mode */ }
+      if (consent === 'yes') { try { sessionStorage.setItem('vi-in', '1'); } catch (e) { /* private mode */ } }
       if (after) { const k = after; after = null; go(k); }
     }
   }
@@ -172,6 +204,24 @@
   }
   $('.knock').addEventListener('click', knock);
   $('.enter').addEventListener('click', () => enterNow(FORM));
+
+  /* ---------- phone and tablet: the same desk with the glass folders ---------- */
+  const mob = $('.mob');
+  if (mob && scene) {
+    const md = document.createElement('div');
+    md.className = 'mdesk';
+    const mz = document.createElement('div');
+    mz.className = 'mzm';
+    const im = document.createElement('img');
+    im.src = $('.zm>img', scene).getAttribute('src');
+    im.alt = '';
+    im.width = 1344;
+    im.height = 756;
+    mz.appendChild(im);
+    $$('.gl', scene).forEach((g) => mz.appendChild(g.cloneNode(true)));
+    md.appendChild(mz);
+    $('h1', mob).after(md);
+  }
 
   /* ---------- the screens ---------- */
   const title = (k) => (arts.find((a) => a.dataset.k === k) || {}).dataset.title;
@@ -299,6 +349,32 @@
       open(k);
     }
   }
+  function goHome() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    after = null;
+    clearTimeout(t1); clearTimeout(t2);
+    zm.style.transform = '';
+    if (cur) {
+      dlg.classList.remove('open');
+      document.body.style.overflow = '';
+      cur = null;
+      stopVideos();
+      document.title = baseTitle;
+    }
+    pushed = false;
+    setUrl(null, false);
+    try { sessionStorage.removeItem('vi-in'); } catch (e) { /* ignore */ }
+    intro.removeAttribute('aria-hidden');
+    stage('door');
+    intro.scrollTop = 0;
+    window.scrollTo(0, 0);
+    if (reel && !reduce.matches) {
+      const p = reel.play();
+      if (p && p.catch) p.catch(() => { /* autoplay blocked, poster stays */ });
+    }
+    $('.knock').focus({ preventScroll: true });
+  }
   function back() {
     if (pushed) { pushed = false; history.back(); return; }
     if (!setUrl(null, false)) location.replace('#desk');
@@ -306,6 +382,12 @@
   }
 
   document.addEventListener('click', (e) => {
+    const hm = e.target.closest('a.home');
+    if (hm && !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      e.preventDefault();
+      goHome();
+      return;
+    }
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const h = norm(a.getAttribute('href').slice(1));
@@ -385,7 +467,7 @@
   /* ---------- start ---------- */
   const startKey = norm(location.hash.slice(1));
   let seen = false;
-  try { seen = sessionStorage.getItem('vi-in') === '1'; } catch (e) { /* ignore */ }
+  if (consent === 'yes') { try { seen = sessionStorage.getItem('vi-in') === '1'; } catch (e) { /* ignore */ } }
   if (keys.includes(startKey)) {
     stage('in');
     open(startKey);
