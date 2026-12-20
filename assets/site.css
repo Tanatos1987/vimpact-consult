@@ -153,6 +153,8 @@ html:not(.js) .tp+.tp{margin-top:24px}
 .cards2 em{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
 .cards2 a{font-weight:700;font-size:14px}
 .cards2 .lk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:2px}
+.cards2 .pv{font-size:13px;color:var(--ink3);opacity:.8;margin-top:2px}
+.cv small{font-size:13px;font-weight:700;color:var(--amber)}
 .app{display:flex;gap:14px}
 .app img{flex:0 0 78px;width:78px;height:139px;object-fit:cover;border-radius:10px}
 .contact{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:12px;background:var(--cream);color:var(--dark)}
