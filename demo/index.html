@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Customs Assistant: interactive demo</title>
+<meta name="description" content="Interactive demo of Customs Assistant, a product in development for customs brokers. All data is invented.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0B1A3A;color:#F3F6FC;font:17px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:auto;padding:clamp(28px,6vw,64px) 20px}
+h1{margin:0;font-size:clamp(34px,6vw,54px);line-height:1.06;letter-spacing:-.02em}
+h2{margin:44px 0 10px;font-size:24px;line-height:1.2}
+p{max-width:66ch;margin:14px 0 0}
+.lead{font-size:20px;color:#D5E0F3}
+.go{display:inline-flex;align-items:center;min-height:52px;margin-top:26px;padding:0 28px;border-radius:999px;background:#2A74DE;color:#fff;font-weight:700;text-decoration:none}
+.go:hover{background:#3C84EA}
+:focus-visible{outline:3px solid #F2D35B;outline-offset:3px}
+.note{margin-top:12px;font-size:15px;color:#C8D6EA}
+img{display:block;width:100%;height:auto;margin-top:34px;border-radius:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 48px}
+ul,ol{margin:12px 0 0;padding-left:1.3em}li{margin-top:8px}
+ol{columns:2 300px;column-gap:48px}ol li{break-inside:avoid}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid #33456E;font-size:15px;color:#C8D6EA}
+a{color:#9CC6F5}
+</style>
+</head>
+<body>
+<main>
+  <h1>Customs Assistant</h1>
+  <p class="lead">Helps customs brokers go from a shipment’s documents to a checked import declaration.</p>
+  <a class="go" href="app.html">Open the interactive demo</a>
+  <p class="note">The demo is in Bulgarian. The button “Започни демонстрацията” starts the guided tour, and “Напред” goes to the next step.</p>
+  <img src="document-check.jpg" width="1440" height="900" alt="Demo screen: an invoice on the left and the fields read from it on the right, with a confidence value for each field.">
+  <div class="two">
+    <section>
+      <h2>What the demo is</h2>
+      <p>A clickable mock-up of the finished product, not the current version. All companies, numbers and documents are invented.</p>
+    </section>
+    <section>
+      <h2>What works today</h2>
+      <ul>
+        <li>clients, powers of attorney and permits</li>
+        <li>shipment files, phone photos and the archive</li>
+        <li>document reading in six languages, checked by a person</li>
+      </ul>
+      <p>Cross-checks between documents, tariff code support and the declaration file are not built yet.</p>
+    </section>
+  </div>
+  <h2>The tour in 12 steps</h2>
+  <ol>
+      <li><strong>Dashboard.</strong> All open shipment files, what is waiting today and which powers of attorney expire soon.</li>
+      <li><strong>Shipment file.</strong> One shipment is one file: documents, stages and what is still missing.</li>
+      <li><strong>Phone photo.</strong> A page on the phone, opened by a QR code in the file, for photographing documents.</li>
+      <li><strong>Document check.</strong> The document on the left, the recognised fields on the right, with confidence and source.</li>
+      <li><strong>Findings.</strong> Differences between documents, such as package counts and weights, with a named decision.</li>
+      <li><strong>Tariff code.</strong> A suggested code with reasoning, approved by a senior declarant.</li>
+      <li><strong>Declaration.</strong> Each field shows where its value came from.</li>
+      <li><strong>Declaration file.</strong> An example of the XML file with a schema check.</li>
+      <li><strong>Clients.</strong> Powers of attorney, deadlines, EORI and VAT number checks.</li>
+      <li><strong>Client product list.</strong> An approved code is offered again for the same item.</li>
+      <li><strong>Archive.</strong> Search and filters across finished files.</li>
+      <li><strong>Modules.</strong> A brokerage turns on only the modules it needs.</li>
+  </ol>
+  <footer>Todor Nikolov, VImpact Consult, Dobrich, Bulgaria. <a href="../en/">vimpactconsult.bg</a></footer>
+</main>
+</body>
+</html>
