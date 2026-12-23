@@ -1,6 +1,7 @@
 # VImpact Consult – сайт
 
-Статичен сайт без външни зависимости освен шрифта Manrope от Google Fonts.
+Статичен сайт с две външни зависимости: шрифтът Manrope от Google Fonts, само след съгласие, и броячът Cloudflare Web Analytics в assets/visits.js, който не се зарежда след отказ.
+Демото в demo/app.html нарочно няма външни адреси и не се брои.
 Отваря се директно: index.html, assets/, img/, video/.
 
 Страниците с образци и ръководства са в свои папки: paten-list/, vhodyasht-kontrol-hrani/, inventarizacionen-opis/, saf-t/, vavezhdane-na-fakturi/.
