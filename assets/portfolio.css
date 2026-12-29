@@ -70,3 +70,4 @@
   .ls.cut li:nth-child(n+9){display:none}
   .more:not([hidden]){display:block;width:100%;min-height:50px;margin-top:8px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:none;font-size:16px;font-weight:700;cursor:pointer}
 }
+@media(max-width:374px){.bar .wm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

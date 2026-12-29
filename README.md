@@ -9,4 +9,6 @@
 
 Портфолиото е в portfolio/ и en/portfolio/, със стил assets/portfolio.css и снимки в img/portfolio/.
 
+Страницата за митнически агенции и спедитори е в mitnicheski-agencii/ и en/customs-agencies/, със стил assets/agencii.css. Примерите в нея са измислени.
+
 Снимките и видеата са създадени с AI. Екранът на Invoiceflow е от самата програма.

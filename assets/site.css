@@ -150,7 +150,7 @@ textarea.fld{resize:vertical;min-height:84px}
 .mdesk .hs:active:before{opacity:1}
 .mdesk .gl:active .sh{background-color:rgba(225,238,255,.3)}
 .mdesk .gl:active .shw{filter:drop-shadow(0 0 .25cqw rgba(200,225,255,1)) drop-shadow(0 0 1.1cqw rgba(95,160,234,.95))}
-@media (max-width:1000px),(max-aspect-ratio:1/1){.scene{display:none}.mob{display:block}.mdesk{display:block;position:relative;aspect-ratio:1070/585;width:min(100% + 8px,150vh);width:min(100% + 8px,150svh);margin:6px auto 18px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 34px rgba(0,0,0,.55)}}
+@media (max-width:1000px),(max-aspect-ratio:1/1){.scene{display:none}.mob{display:block}.mdesk{display:block;position:relative;aspect-ratio:1070/585;width:min(100%,150vh);width:min(100%,150svh);margin:6px auto 18px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 34px rgba(0,0,0,.55)}}
 
 /* ---------- phone and tablet: door and calculator ---------- */
 @media (max-width:900px),(max-aspect-ratio:4/5){
