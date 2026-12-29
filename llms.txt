@@ -9,6 +9,9 @@
 - [AI, чат ботове и API](https://vimpactconsult.bg/#ai): внедряване на AI, чат ботове, локален AI, персонални асистенти, връзки между програми
 - [Програми за Windows](https://vimpactconsult.bg/#programi) и [приложения за Android](https://vimpactconsult.bg/#prilozhenia) по поръчка
 
+## Портфолио
+- [Какво съм направил](https://vimpactconsult.bg/portfolio/): избрани проекти с проблем, решение и резултат и пълен списък по вид
+
 ## Безплатни образци и ръководства
 - [Пътен лист в Excel](https://vimpactconsult.bg/paten-list/): бланка за фирмен автомобил, смята разхода на гориво по норма
 - [Дневник за входящ контрол на храните](https://vimpactconsult.bg/vhodyasht-kontrol-hrani/): образец в Excel с проверка на срок, партида и температура
@@ -25,3 +28,4 @@
 
 ## English
 - [English version](https://vimpactconsult.bg/en/)
+- [Portfolio](https://vimpactconsult.bg/en/portfolio/)

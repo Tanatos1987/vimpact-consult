@@ -292,3 +292,8 @@ html:not(.js) .next,html:not(.js) .mn{display:none}
 @media (prefers-reduced-motion:reduce){.hint,.intro[data-s=knock] .i-door,.intro[data-s=knock] .knock,.gp.sp,.gp.sp .pa,.seated .pt,.seated .shim{animation:none}.seated .shim{display:none}.js .pt{opacity:1}.seat,.zm,.gl,.hs,.tip,.intro,.intro *{transition:none!important}.i-reel{display:none}}
 .mob .place .sep{display:none}
 .mob .place .loc{display:block}
+/* връзка към портфолиото */
+.lang.pf{padding:0 16px;letter-spacing:0}
+.intro>.lang.pf{left:72px}
+.mob .lang.pf{display:flex;margin:10px 0 0}
+@media (max-width:760px){.intro>.lang.pf{left:66px}}

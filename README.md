@@ -7,4 +7,6 @@
 Страниците с образци и ръководства са в свои папки: paten-list/, vhodyasht-kontrol-hrani/, inventarizacionen-opis/, saf-t/, vavezhdane-na-fakturi/.
 Общият им стил е в assets/page.css, а Excel файловете са в obrazci/.
 
+Портфолиото е в portfolio/ и en/portfolio/, със стил assets/portfolio.css и снимки в img/portfolio/.
+
 Снимките и видеата са създадени с AI. Екранът на Invoiceflow е от самата програма.
