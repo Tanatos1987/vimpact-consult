@@ -104,9 +104,9 @@ textarea.fld{resize:vertical;min-height:84px}
 .gl:hover .sh,.gl:focus-visible .sh{background-color:rgba(225,238,255,.3)}
 .gl:hover .shw,.gl:focus-visible .shw{filter:drop-shadow(0 0 .25cqw rgba(200,225,255,1)) drop-shadow(0 0 1.1cqw rgba(95,160,234,.95))}
 .gl:focus-visible .sh{background-color:rgba(242,211,91,.28)}
-.pt{position:absolute;inset:0;pointer-events:none;padding:9% 10%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.45cqw;text-shadow:0 1px 8px rgba(0,0,0,.9)}
-.pt strong{font-size:clamp(13px,1.3cqw,24px);line-height:1.2}
-.pt span{font-size:clamp(11px,.92cqw,17px);line-height:1.35;opacity:.94}
+.pt{position:absolute;inset:0;pointer-events:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:.45cqw;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.pt strong{display:flex;align-items:center;justify-content:center;height:26%;margin-bottom:5%;font-size:clamp(10.5px,1.05cqw,20px);line-height:1.12;white-space:nowrap}
+.pt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .js .pt{opacity:0}
 .seated .pt{opacity:1;animation:pt-in .7s ease var(--d) both}
 .shim{display:none;position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.2) 50%,transparent 65%);transform:translateX(-130%);pointer-events:none}
@@ -143,8 +143,9 @@ textarea.fld{resize:vertical;min-height:84px}
 .mdesk{display:none}
 .mzm{position:absolute;left:-13.08%;top:-25.64%;width:125.61%;height:129.23%;container-type:inline-size}
 .mzm>img{position:absolute;inset:0;width:100%;height:100%}
-.mdesk .pt{padding:6% 8%}
-.mdesk .pt strong{font-size:clamp(9.5px,2.15cqw,17px);line-height:1.15}
+.mdesk .pt strong{font-size:0}
+.mdesk .pt strong:after{content:attr(data-s);font-size:clamp(10.5px,2.5cqw,17px);line-height:1}
+@container (min-width:800px){.mdesk .pt strong{font-size:1.08cqw}.mdesk .pt strong:after{content:none}}
 .mdesk .pt span{display:none}
 .mdesk .hs .tip{display:none}
 .mdesk .hs:active:before{opacity:1}
