@@ -207,6 +207,12 @@ html:not(.js) .tabs{display:none}
 .tabs button[aria-selected=true]{background:var(--cream);color:var(--dark)}
 .tp h3{font-size:16px;margin-bottom:10px}
 .js .tp h3.only-nojs{display:none}
+.tp,.gp section[data-t]{scroll-margin-top:16px;outline:0}
+.tp h3.tt{font-size:22px;line-height:1.25;margin:0 0 6px}
+.td{margin:0 0 16px;font-size:16px;line-height:1.55;color:var(--ink3)}
+.fback{position:sticky;bottom:16px;z-index:5;display:flex;width:max-content;margin:-62px 0 16px max(14px,calc(50% - 548px));align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:var(--cream);color:var(--dark);font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.55);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+#dlg.open.deep .fback{visibility:visible;opacity:1}
+.js .gp{margin-bottom:84px}
 html:not(.js) .tp+.tp{margin-top:24px}
 .flow{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .flow li{padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}

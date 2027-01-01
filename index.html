@@ -26,8 +26,8 @@
 <link rel="alternate" hreflang="x-default" href="https://vimpactconsult.bg/">
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/office/office.css">
+<link rel="stylesheet" href="assets/site.css?v=0101b">
+<link rel="stylesheet" href="assets/office/office.css?v=0101b">
 <link rel="preload" as="image" href="assets/office/img/poster-w.jpg" media="(min-aspect-ratio:11/10)">
 <link rel="preload" as="image" href="assets/office/img/poster-t.jpg" media="not all and (min-aspect-ratio:11/10)">
 <script>(function(d,h){d.add('js');var ok=!!window.WebGL2RenderingContext&&!!window.createImageBitmap&&!((navigator.deviceMemory||8)<2);if(ok)try{var g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});ok=!!g;if(g)g.getExtension('WEBGL_lose_context').loseContext()}catch(e){}if(ok)d.add('can3');if(h==='#tekst')d.add('txt');else if(ok)d.add('o3')})(document.documentElement.classList,location.hash)</script>
@@ -188,8 +188,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Примери"></div>
-    <div class="tp" data-tab="Отчет от няколко таблици">
-      <h3 class="only-nojs">Отчет от няколко таблици</h3>
+    <div class="tp" id="otchet-ot-tablici" tabindex="-1" data-tab="Отчет от няколко таблици">
+      <h3 class="tt">Отчет от няколко таблици</h3>
+      <p class="td">Данните от различни Excel файлове се събират в един отчет всеки ден, с отбелязани разлики и липси.</p>
       <ol class="flow">
         <li class="inp"><small>Входни данни</small><strong>Excel файлове от различни източници</strong></li>
         <li><small>Стъпка 1 · Събиране</small>Файловете се взимат автоматично от папка или от имейл.</li>
@@ -198,8 +199,9 @@
         <li class="out"><small>Резултат</small><strong>Готов отчет всеки ден в определен час</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="Месечна справка">
-      <h3 class="only-nojs">Месечна справка</h3>
+    <div class="tp" id="mesechna-spravka" tabindex="-1" data-tab="Месечна справка">
+      <h3 class="tt">Месечна справка</h3>
+      <p class="td">Сумите за месеца, отклоненията от бюджета и графиките за ръководството са готови на първо число.</p>
       <ol class="flow">
         <li class="inp"><small>Входни данни</small><strong>Данни от счетоводната програма и от склада</strong></li>
         <li><small>Стъпка 1 · Извличане</small>Данните за периода се извличат автоматично.</li>
@@ -208,8 +210,9 @@
         <li class="out"><small>Резултат</small><strong>Месечна справка, готова на първо число</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="Табло с показатели">
-      <h3 class="only-nojs">Табло с показатели</h3>
+    <div class="tp" id="tablo" tabindex="-1" data-tab="Табло с показатели">
+      <h3 class="tt">Табло с показатели</h3>
+      <p class="td">Най-важните числа на фирмата на един екран, обновени всяка сутрин и сравнени с плана.</p>
       <ol class="flow">
         <li class="inp"><small>Входни данни</small><strong>Оперативната система на фирмата, през API или уеб интерфейса</strong></li>
         <li><small>Стъпка 1 · Изтегляне</small>Всяка сутрин данните за предния ден се изтеглят автоматично.</li>
@@ -218,8 +221,9 @@
         <li class="out"><small>Резултат</small><strong>Ключовите показатели са готови всяка сутрин, без ръчна справка</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="Вземания">
-      <h3 class="only-nojs">Вземания</h3>
+    <div class="tp" id="vzemania" tabindex="-1" data-tab="Вземания">
+      <h3 class="tt">Вземания</h3>
+      <p class="td">Вижда се кой не е платил и от колко време. Писмата за напомняне са подготвени и чакат вашето одобрение.</p>
       <ol class="flow">
         <li class="inp"><small>Входни данни</small><strong>Издадени фактури и банкови плащания</strong></li>
         <li><small>Стъпка 1 · Съпоставяне</small>Всяко плащане се свързва с фактурата, по която е платено.</li>
@@ -242,8 +246,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Проверки"></div>
-    <div class="tp" data-tab="Одит на процесите">
-      <h3 class="only-nojs">Одит на процесите</h3>
+    <div class="tp" id="odit-na-procesite" tabindex="-1" data-tab="Одит на процесите">
+      <h3 class="tt">Одит на процесите</h3>
+      <p class="td">Преглеждам как се върши работата, къде се губи време и къде липсва контрол. Получавате доклад с препоръки.</p>
       <ol class="steps">
         <li><div><strong>Как се работи днес</strong><span>Разговарям с хората, които вършат работата, и виждам с какви документи и програми работят.</span></div></li>
         <li><div><strong>Карта на процеса</strong><span>Описвам стъпките, времето за всяка от тях и къде се губят часове или се допускат грешки.</span></div></li>
@@ -252,8 +257,9 @@
       </ol>
       <p class="note2">Одитът може да е самостоятелна услуга или първа стъпка преди автоматизация.</p>
     </div>
-    <div class="tp" data-tab="Одит на цени">
-      <h3 class="only-nojs">Одит на цени</h3>
+    <div class="tp" id="odit-na-ceni" tabindex="-1" data-tab="Одит на цени">
+      <h3 class="tt">Одит на цени</h3>
+      <p class="td">Всяка фактура се сравнява с договорените цени и се вижда колко е надплатено.</p>
       <p class="lbl">Пример с измислени данни</p>
       <div class="tbl" role="table" aria-label="Пример за одит на цените във фактура">
         <div class="r h" role="row"><span role="columnheader">Ред от фактурата</span><span role="columnheader">По договор</span><span role="columnheader">Фактура</span><span role="columnheader">Разлика</span></div>
@@ -269,8 +275,9 @@
         <li><div><strong>Отклонения</strong><span>Списък с надплатените суми за рекламация към доставчика.</span></div></li>
       </ol>
     </div>
-    <div class="tp" data-tab="Входящ контрол на храни">
-      <h3 class="only-nojs">Входящ контрол на храни и напитки</h3>
+    <div class="tp" id="vhodyasht-kontrol" tabindex="-1" data-tab="Входящ контрол на храни">
+      <h3 class="tt">Входящ контрол на храни и напитки</h3>
+      <p class="td">Дневник по НАССР и ISO&nbsp;22000: доставчик, партида и срок на годност се попълват от документите на доставката.</p>
       <p class="lbl">НАССР и ISO&nbsp;22000</p>
       <ol class="flow">
         <li class="inp"><small>Входни данни</small><strong>Стокови разписки, фактури, приемо-предавателни протоколи и документи за транспорта</strong></li>
@@ -282,8 +289,9 @@
       <p class="note2">Дневникът следва формата на вашата система за безопасност на храните. Програмата попълва данните, а дали стоката се приема, решава служителят. При проверка или при изтегляне на партида веднага се вижда откъде е дошла и с кой документ.</p>
       <p class="note2"><a href="vhodyasht-kontrol-hrani/">Безплатен образец на дневника в Excel</a></p>
     </div>
-    <div class="tp" data-tab="Пътни листи и гориво">
-      <h3 class="only-nojs">Пътни листи и гориво</h3>
+    <div class="tp" id="patni-listi" tabindex="-1" data-tab="Пътни листи и гориво">
+      <h3 class="tt">Пътни листи и гориво</h3>
+      <p class="td">Зарежданията се сравняват с пътните листи, километрите и разходната норма. Излиза списък на разликите.</p>
       <ol class="flow">
         <li class="inp"><small>Входни данни</small><strong>Пътни листи, документи за зареждане и километраж</strong></li>
         <li><small>Стъпка 1 · Извличане</small>Данните от пътните листи и от документите за зареждане: дата, автомобил, литри, сума.</li>
@@ -293,8 +301,9 @@
       </ol>
       <p class="note2"><a href="paten-list/">Безплатна бланка на пътен лист в Excel</a></p>
     </div>
-    <div class="tp" data-tab="Инвентаризация">
-      <h3 class="only-nojs">Инвентаризация</h3>
+    <div class="tp" id="inventarizacia" tabindex="-1" data-tab="Инвентаризация">
+      <h3 class="tt">Инвентаризация</h3>
+      <p class="td">Преброеното от сканираните описи се сравнява с наличностите по книги. Излизат липсите, излишъците и бракът.</p>
       <ol class="flow">
         <li class="inp"><small>Входни данни</small><strong>Сканирани описи и данните от счетоводната или складовата програма</strong></li>
         <li><small>Стъпка 1 · Въвеждане</small>Сканираните описи се въвеждат в таблица, позиция по позиция.</li>
@@ -305,8 +314,9 @@
       <p class="note2">Пример от моята работа: 28 сканирани страници в 4 описа, около 1100 позиции.</p>
       <p class="note2"><a href="inventarizacionen-opis/">Безплатен образец в Excel: заповед, опис и сравнителна ведомост</a></p>
     </div>
-    <div class="tp" data-tab="Строителен контрол">
-      <h3 class="only-nojs">Строителен контрол</h3>
+    <div class="tp" id="stroitelen-kontrol" tabindex="-1" data-tab="Строителен контрол">
+      <h3 class="tt">Строителен контрол</h3>
+      <p class="td">Какво е изпълнено на обекта, колко струва и дали актовете на подизпълнителите отговарят на договора.</p>
       <ol class="steps">
         <li><div><strong>Оценка на обекта</strong><span>Доклад за ръководството: какво е изпълнено, колко струва по дейности и какво остава.</span></div></li>
         <li><div><strong>Количествено-стойностни сметки</strong><span>КСС за изпълненото, прогнозна КСС за оставащото и независима КСС за грубия строеж по чертежите и пазарните цени.</span></div></li>
@@ -315,8 +325,9 @@
       </ol>
       <p class="note2">При една проверка на актове открих двойно отчитане на количества и удръжка, която не е приложена.</p>
     </div>
-    <div class="tp" data-tab="Одитна следа">
-      <h3 class="only-nojs">Одитна следа</h3>
+    <div class="tp" id="oditna-sleda" tabindex="-1" data-tab="Одитна следа">
+      <h3 class="tt">Одитна следа</h3>
+      <p class="td">За всяко число се вижда от кой документ идва, кой го е проверил и кой го е променил.</p>
       <p class="lbl">В програмите, които изработвам</p>
       <ol class="steps">
         <li><div><strong>Връзка с оригинала</strong><span>Всеки ред от отчета води до документа, от който идва.</span></div></li>
@@ -339,8 +350,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Примери"></div>
-    <div class="tp" data-tab="Входящи фактури">
-      <h3 class="only-nojs">Входящи фактури</h3>
+    <div class="tp" id="vhodyashti-fakturi" tabindex="-1" data-tab="Входящи фактури">
+      <h3 class="tt">Входящи фактури</h3>
+      <p class="td">Данните се четат от PDF или снимка, проверяват се и влизат в счетоводната програма без преписване.</p>
       <ol class="flow">
         <li class="inp"><small>Входни данни</small><strong>Фактура в PDF, снимка или скан</strong></li>
         <li><small>Стъпка 1 · Извличане</small>Доставчик, ЕИК, номер, дата, редове, суми и ДДС.</li>
@@ -350,8 +362,9 @@
       </ol>
       <p class="note2"><a href="vavezhdane-na-fakturi/">Вижте програмата и какво проверява</a></p>
     </div>
-    <div class="tp" data-tab="SAF-T">
-      <h3 class="only-nojs">SAF-T</h3>
+    <div class="tp" id="saf-t" tabindex="-1" data-tab="SAF-T">
+      <h3 class="tt">SAF-T</h3>
+      <p class="td">Подреждам и проверявам данните за файла към НАП: сметки, контрагенти и редове по фактури.</p>
       <ol class="steps">
         <li><div><strong>Сметкоплан</strong><span>Съответствие на аналитичните сметки със стандартните сметки на НАП. Таблицата се одобрява веднъж и се ползва всеки месец.</span></div></li>
         <li><div><strong>Контрагенти</strong><span>Откриване на липсващи ЕИК и ДДС номера, дублирани партньори и грешни държави.</span></div></li>
@@ -361,8 +374,9 @@
       <p class="note2">Файлът към НАП се генерира от счетоводния софтуер. Моята работа е данните в него да са верни. Нищо не се подава без проверка от човек.</p>
       <p class="note2"><a href="saf-t/">Проверете от кога подава вашата фирма</a></p>
     </div>
-    <div class="tp" data-tab="Митнически документи">
-      <h3 class="only-nojs">Митнически документи</h3>
+    <div class="tp" id="mitnicheski-dokumenti" tabindex="-1" data-tab="Митнически документи">
+      <h3 class="tt">Митнически документи</h3>
+      <p class="td">От фактурата и опаковъчния лист се подготвят стоковите позиции за митническата декларация.</p>
       <ol class="flow">
         <li class="inp"><small>Входни данни</small><strong>Фактура в PDF с 40 реда и опаковъчен лист</strong></li>
         <li><small>Стъпка 1 · Извличане</small>Всеки ред с код, количество и тегло.</li>
@@ -386,8 +400,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Услуги"></div>
-    <div class="tp" data-tab="Внедряване на AI">
-      <h3 class="only-nojs">Внедряване на AI</h3>
+    <div class="tp" id="vnedryavane-na-ai" tabindex="-1" data-tab="Внедряване на AI">
+      <h3 class="tt">Внедряване на AI</h3>
+      <p class="td">Настройвам Claude или Gemini за вашата работа, пиша правила за данните и обучавам екипа.</p>
       <ol class="steps">
         <li><div><strong>Настройка</strong><span>Акаунти и настройки според дейността на фирмата.</span></div></li>
         <li><div><strong>Правила за данните</strong><span>Писмени правила кои документи могат да се обработват с AI и кои не.</span></div></li>
@@ -397,8 +412,9 @@
       </ol>
       <p class="note2"><a href="mitnicheski-agencii/">AI за митнически агенции и спедитори</a></p>
     </div>
-    <div class="tp" data-tab="Локални AI модели">
-      <h3 class="only-nojs">Локални AI модели</h3>
+    <div class="tp" id="lokalni-ai-modeli" tabindex="-1" data-tab="Локални AI модели">
+      <h3 class="tt">Локални AI модели</h3>
+      <p class="td">AI, който работи на ваш компютър или сървър. Документите остават във фирмата.</p>
       <ol class="flow">
         <li class="inp"><small>Вход</small><strong>Документи и знания, които трябва да останат във фирмата</strong></li>
         <li><small>Стъпка 1 · Модел</small>Избирам отворен модел според задачата, например Llama, Gemma или Qwen, и го инсталирам на ваш компютър или сървър.</li>
@@ -433,8 +449,9 @@
         <p class="note2">Самият модел не се променя отвътре. Надгражда се с инструкции, примери и уроци, затова обучението става на обикновен компютър. По същия начин подготвям модел и за фирма, с нейните документи и правила.</p>
       </div>
     </div>
-    <div class="tp" data-tab="Автоматизации">
-      <h3 class="only-nojs">Автоматизации</h3>
+    <div class="tp" id="avtomatizacii" tabindex="-1" data-tab="Автоматизации">
+      <h3 class="tt">Автоматизации</h3>
+      <p class="td">Свързвам пощата, таблиците, магазина и счетоводството с n8n, Make, Zapier и други, за да не се преписва на ръка.</p>
       <ol class="flow">
         <li class="inp"><small>Вход</small><strong>Работа, която минава през няколко програми</strong></li>
         <li><small>Стъпка 1 · Начало</small>Автоматизацията тръгва при нов имейл, попълнена форма, поръчка, файл в папка или в определен час.</li>
@@ -451,8 +468,9 @@
         <div><em>И други</em><strong>Power Automate, Google Apps Script, собствени скриптове</strong><span>За фирми с Microsoft 365 или Google Workspace и когато готовите платформи не стигат.</span></div>
       </div>
     </div>
-    <div class="tp" data-tab="Дигитални асистенти">
-      <h3 class="only-nojs">Дигитални асистенти</h3>
+    <div class="tp" id="digitalni-asistenti" tabindex="-1" data-tab="Дигитални асистенти">
+      <h3 class="tt">Дигитални асистенти</h3>
+      <p class="td">Помощник за фирмата или за един човек: търси в документите, подготвя писма и напомня сроковете.</p>
       <div class="cards2">
         <div><em>За фирмата</em><strong>Фирмен дигитален асистент</strong><span>Търси в документите и правилата на фирмата и отговаря с посочен източник. Подготвя справки, писма и оферти, създава задачи и попълва таблици. Достъпът се определя по служители.</span></div>
         <div><em>За един човек</em><strong>Личен дигитален асистент</strong><span>Подрежда пощата, календара и задачите, напомня сроковете, води бележки и бюджет. Може да се управлява с глас и от телефона.</span><span class="lk"><a href="#tanatos">Пример: Tanatos AI</a></span></div>
@@ -466,8 +484,9 @@
         <li class="out"><small>Резултат</small><strong>Асистент, който познава работата ви и пита, преди да действа</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="Чат ботове">
-      <h3 class="only-nojs">Чат ботове</h3>
+    <div class="tp" id="chat-botove" tabindex="-1" data-tab="Чат ботове">
+      <h3 class="tt">Чат ботове</h3>
+      <p class="td">Отговаря на клиентите в сайта, Messenger, Telegram или Viber по всяко време на денонощието.</p>
       <ol class="flow">
         <li class="inp"><small>Входни данни</small><strong>Въпроси на клиенти и служители</strong></li>
         <li><small>Стъпка 1 · Знания</small>Ботът научава вашите документи, цени и често задавани въпроси.</li>
@@ -476,8 +495,9 @@
         <li class="out"><small>Резултат</small><strong>Отговори на клиентите по всяко време на денонощието</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="API интеграции">
-      <h3 class="only-nojs">API интеграции</h3>
+    <div class="tp" id="api-integracii" tabindex="-1" data-tab="API интеграции">
+      <h3 class="tt">API интеграции</h3>
+      <p class="td">Две програми, които днес не си говорят, започват да обменят данните помежду си автоматично.</p>
       <ol class="flow">
         <li class="inp"><small>Входни данни</small><strong>Програми, които днес не обменят данни</strong></li>
         <li><small>Стъпка 1 · Връзка</small>Свързвам счетоводна програма, онлайн магазин, CRM, Google или Microsoft 365 през API.</li>
@@ -501,8 +521,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Услуги"></div>
-    <div class="tp" data-tab="Програми за Windows">
-      <h3 class="only-nojs">Програми за Windows</h3>
+    <div class="tp" id="programi-za-windows" tabindex="-1" data-tab="Програми за Windows">
+      <h3 class="tt">Програми за Windows</h3>
+      <p class="td">Програма за конкретна работа във фирмата, например четене на фактури или дневник за доставките.</p>
     <p class="lbl">Портфолио</p>
     <p class="note2"><a href="portfolio/">Избрани проекти със снимки: какъв беше проблемът и какво се получи</a></p>
     <div class="cards2">
@@ -519,8 +540,9 @@
       <div><em>Помощни програми</em><strong>Организатор на работния плот</strong><span>Подрежда автоматично файловете на работния плот в Windows по вид и дата.</span><span class="lk"><a href="https://github.com/Tanatos1987/win-desktop-cleaner" rel="noopener" target="_blank">GitHub</a></span></div>
     </div>
     </div>
-    <div class="tp" data-tab="Web страници">
-      <h3 class="only-nojs">Web страници</h3>
+    <div class="tp" id="web-stranici" tabindex="-1" data-tab="Web страници">
+      <h3 class="tt">Web страници</h3>
+      <p class="td">Сайт за вашата фирма, който работи на телефон и компютър и води до запитване, обаждане или резервация.</p>
       <ol class="flow">
         <li class="inp"><small>Вход</small><strong>Какво трябва да направи посетителят</strong></li>
         <li><small>Стъпка 1 · План</small>Определяме страниците, текстовете и целта: запитване, обаждане, резервация или поръчка.</li>
@@ -535,8 +557,9 @@
         <div><em>Страница на приложение</em><strong>Real Spy Detector</strong><span>Представяне на приложението с видео, снимки и връзка към Google Play.</span><span class="lk"><a href="https://tanatos1987.github.io/rsd-hidden-camera-detector/" rel="noopener" target="_blank">Отворете страницата</a></span></div>
       </div>
     </div>
-    <div class="tp" data-tab="Електронни магазини">
-      <h3 class="only-nojs">Електронни магазини</h3>
+    <div class="tp" id="elektronni-magazini" tabindex="-1" data-tab="Електронни магазини">
+      <h3 class="tt">Електронни магазини</h3>
+      <p class="td">Магазин с вашите продукти, плащане с карта и доставка с куриер, на Shopify, WooCommerce или по поръчка.</p>
       <ol class="flow">
         <li class="inp"><small>Вход</small><strong>Вашите продукти, цени и начин на работа</strong></li>
         <li><small>Стъпка 1 · Платформа</small>Избираме Shopify, WooCommerce или индивидуално решение според броя на продуктите и бюджета.</li>
@@ -561,8 +584,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Услуги"></div>
-    <div class="tp" data-tab="Моите приложения">
-      <h3 class="only-nojs">Моите приложения</h3>
+    <div class="tp" id="moite-prilozhenia" tabindex="-1" data-tab="Моите приложения">
+      <h3 class="tt">Моите приложения</h3>
+      <p class="td">Приложенията за Android, които съм направил: Real Spy Detector, Azqm и CarWhy.</p>
     <p class="lbl">Портфолио</p>
     <p class="note2"><a href="portfolio/">Избрани проекти със снимки: какъв беше проблемът и какво се получи</a></p>
     <div class="cards2">
@@ -574,8 +598,9 @@
       <div><em>Документи</em><strong>CV Studio за Android</strong><span>Същата програма за автобиографии, на телефона.</span><span class="lk"><a href="https://github.com/Tanatos1987/CVStudio" rel="noopener" target="_blank">GitHub</a></span></div>
     </div>
     </div>
-    <div class="tp" data-tab="Приложение по поръчка">
-      <h3 class="only-nojs">Приложение по поръчка</h3>
+    <div class="tp" id="prilozhenie-po-porachka" tabindex="-1" data-tab="Приложение по поръчка">
+      <h3 class="tt">Приложение по поръчка</h3>
+      <p class="td">Приложение за iPhone, Android или и за двете, направено по вашата идея или по процес във фирмата.</p>
       <ol class="flow">
         <li class="inp"><small>Вход</small><strong>Вашата идея или процес във фирмата</strong></li>
         <li><small>Стъпка 1 · Задание</small>Описваме екраните, данните и хората, които ще ползват приложението.</li>
@@ -600,7 +625,8 @@
     <nav class="mn" aria-label="Други екрани"></nav>
   </div>
   <div class="pa">
-    <section aria-label="Контакти">
+    <section id="kontakti" tabindex="-1" data-t="Контакти" data-d="Телефон, имейл и LinkedIn. Първата консултация е безплатна." aria-label="Контакти">
+      <p class="lbl">Контакти</p>
       <div class="contact">
         <strong style="font-size:16px">Безплатна консултация, около 30 минути</strong>
         <a href="mailto:vimpactconsultbg@protonmail.com">vimpactconsultbg@protonmail.com</a>
@@ -611,7 +637,7 @@
         <span>Тодор Мариянов Николов, свободна професия, БУЛСТАТ 181722876, гр. Добрич. Не е регистриран по ЗДДС.</span>
       </div>
     </section>
-    <section>
+    <section id="deynost" tabindex="-1" data-t="С какво се занимавам" data-d="Одит на процесите, автоматизация и програми за фирми, с близо 14 години опит в митниците.">
       <p class="lbl">С какво се занимавам</p>
       <div class="about">
         <p>Помагам на фирми да спрат ръчното въвеждане на данни и да автоматизират повтарящите се дейности във финансите, счетоводството и администрацията.</p>
@@ -632,7 +658,7 @@
         <li>Индивидуални приложения за iOS, Android и Windows, web страници и електронни магазини според изискванията на клиента.</li>
       </ul>
     </section>
-    <section>
+    <section id="avtobiografia" tabindex="-1" data-t="Автобиография" data-d="Къде съм работил, какво съм учил и какви инструменти използвам.">
       <p class="lbl">Автобиография</p>
       <ol class="cv">
         <li><small>от февруари 2026</small><strong>Вътрешен одит и финансов контрол</strong><span>Отговарям за вътрешния одит и финансовия контрол в две фирми във Варна: проверка на документи, разходи, цени и договори.</span></li>
@@ -646,7 +672,7 @@
         <li><small>Езици</small><strong>Английски</strong><span>Много добро ниво.</span></li>
       </ol>
     </section>
-    <section>
+    <section id="sluzhebni-proekti" tabindex="-1" data-t="Служебни проекти" data-d="Какво съм направил в работата си по вътрешен одит и финансов контрол.">
       <p class="lbl">Портфолио: служебни проекти</p>
     <p class="note2"><a href="portfolio/">Избрани проекти със снимки: какъв беше проблемът и какво се получи</a></p>
       <div class="about"><p>От октомври до декември 2026 г. в работата си по вътрешния одит и финансовия контрол направих 24 проекта, а по някои от тях работя и сега. Проектите са частни, затова тук са описани обобщено и без данни на фирмите.</p></div>
@@ -661,7 +687,7 @@
         <div><em>AI</em><strong>Чат бот и AI асистенти</strong><span>Чат бот за уебсайт с над 70 теми, 99 % верни отговори на голям тест, талисман и въпросник за обучение. Гласов 3D команден център за одит с AI асистент, който изпълнява действие само след потвърждение. Концепт на AI асистент с показатели за реклама и продажби на живо.</span><span class="pv">3 проекта · октомври – ноември 2026</span></div>
       </div>
     </section>
-    <section>
+    <section id="kak-rabotim" tabindex="-1" data-t="Как протича работата" data-d="Четири стъпки: консултация, одит с оферта, изработка и поддръжка.">
       <p class="lbl">Как протича работата</p>
       <ol class="steps">
         <li><div><strong>Консултация</strong><span>30 минути, безплатно. Обсъждаме текущите процеси.</span></div></li>
@@ -670,7 +696,7 @@
         <li><div><strong>Поддръжка</strong><span>Промени, когато процесите във фирмата се променят.</span></div></li>
       </ol>
     </section>
-    <section>
+    <section id="klipove" tabindex="-1" data-t="Видео" data-d="Кратки клипове за услугите и за моите приложения.">
       <p class="lbl">Видео</p>
       <div class="clips">
         <figure class="wide"><video controls preload="none" playsinline poster="img/vi-reel.jpg" src="video/vi-reel.mp4"></video><figcaption>VImpact Consult: оптимизация на бизнес процеси</figcaption></figure>
@@ -760,8 +786,8 @@
   <p id="ck-t"><strong id="ck-h">Бисквитки</strong> Сайтът не използва рекламни бисквитки. Посещенията се броят с Cloudflare Web Analytics, без бисквитки и без да се пази IP адресът ви. Ако приемете, браузърът ще запомни, че вече сте влезли в офиса, а шрифтът ще се зареди от Google Fonts. Ако откажете, сайтът работи без тях и спира да брои посещенията ви.</p>
   <div class="ck-b"><button class="ck-no" type="button">Отказвам</button><button class="cta ck-yes" type="button">Приемам</button></div>
 </div>
-<script src="assets/site.js" defer></script>
-<script>if(document.documentElement.classList.contains("can3")){var s=document.createElement("script");s.type="module";s.src="assets/office/office3d.js";document.body.appendChild(s)}</script>
+<script src="assets/site.js?v=0101b" defer></script>
+<script>if(document.documentElement.classList.contains("can3")){var s=document.createElement("script");s.type="module";s.src="assets/office/office3d.js?v=0101b";document.body.appendChild(s)}</script>
 <script src="assets/visits.js" defer></script>
 </body>
 </html>

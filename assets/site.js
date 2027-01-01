@@ -23,10 +23,10 @@
   };
   const FORM = EN ? 'consultation' : 'konsultacia';
   const ALIAS = EN ? {} : { a: 'spravki', c: 'odit', v: 'fakturi', i: 'ai', p: 'programi', m: 'prilozhenia', t: 'za-men' };
-  /* an address such as #tanatos: a heading inside a tab of a screen */
+  /* an address such as #saf-t or #tanatos: one service, or a heading in it */
   const spotOf = (h) => {
     const el = h && document.getElementById(h);
-    const p = el && el.closest('#dlg .tp');
+    const p = el && el.closest('#dlg .tp, #dlg section[data-t]');
     const a = p && p.closest('.gp');
     return a ? { k: a.dataset.k, a, n: $$('.tp', a).indexOf(p), el } : null;
   };
@@ -292,7 +292,7 @@
         b.type = 'button';
         b.setAttribute('role', 'tab');
         b.id = a.id + '-tab' + i;
-        p.id = a.id + '-panel' + i;
+        p.id = p.id || a.id + '-panel' + i;
         p.setAttribute('role', 'tabpanel');
         p.setAttribute('aria-labelledby', b.id);
         b.setAttribute('aria-controls', p.id);
@@ -320,12 +320,25 @@
   function spot(h) {
     const s = spotOf((h || '').toLowerCase());
     if (!s || cur !== s.k) return;
-    pickTab(s.a, s.n);
-    const to = () => { if (cur === s.k) s.el.scrollIntoView({ block: 'start' }); };
+    if (s.n >= 0) pickTab(s.a, s.n);
+    const to = () => {
+      if (cur !== s.k) return;
+      let y = -16; /* measured without the opening movement of the screen */
+      for (let e = s.el; e && e !== dlg; e = e.offsetParent) y += e.offsetTop;
+      dlg.scrollTop = y;
+    };
     to();
     setTimeout(to, 350); /* once more, when the pictures above have their place */
     s.el.focus({ preventScroll: true });
   }
+
+  /* the way back stays in sight when the screen is scrolled down */
+  const far = document.createElement('a');
+  far.className = 'back fback';
+  far.href = '#desk';
+  far.textContent = EN ? '← Back' : '← Обратно';
+  dlg.appendChild(far);
+  dlg.addEventListener('scroll', () => dlg.classList.toggle('deep', dlg.scrollTop > 90), { passive: true });
 
   dlg.setAttribute('role', 'dialog');
   dlg.setAttribute('aria-modal', 'true');

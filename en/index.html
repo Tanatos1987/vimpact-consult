@@ -25,8 +25,8 @@
 <link rel="alternate" hreflang="x-default" href="https://vimpactconsult.bg/">
 <link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/office/office.css">
+<link rel="stylesheet" href="../assets/site.css?v=0101b">
+<link rel="stylesheet" href="../assets/office/office.css?v=0101b">
 <link rel="preload" as="image" href="../assets/office/img/poster-w.jpg" media="(min-aspect-ratio:11/10)">
 <link rel="preload" as="image" href="../assets/office/img/poster-t.jpg" media="not all and (min-aspect-ratio:11/10)">
 <script>(function(d,h){d.add('js');var ok=!!window.WebGL2RenderingContext&&!!window.createImageBitmap&&!((navigator.deviceMemory||8)<2);if(ok)try{var g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});ok=!!g;if(g)g.getExtension('WEBGL_lose_context').loseContext()}catch(e){}if(ok)d.add('can3');if(h==='#text')d.add('txt');else if(ok)d.add('o3')})(document.documentElement.classList,location.hash)</script>
@@ -186,8 +186,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Examples"></div>
-    <div class="tp" data-tab="Report from several spreadsheets">
-      <h3 class="only-nojs">Report from several spreadsheets</h3>
+    <div class="tp" id="spreadsheet-report" tabindex="-1" data-tab="Report from several spreadsheets">
+      <h3 class="tt">Report from several spreadsheets</h3>
+      <p class="td">Data from different Excel files is gathered into one report every day, with differences and gaps marked.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Excel files from different sources</strong></li>
         <li><small>Step 1 · Collect</small>The files are picked up automatically from a folder or an email inbox.</li>
@@ -196,8 +197,9 @@
         <li class="out"><small>Result</small><strong>A finished report every day at a set time</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="Monthly report">
-      <h3 class="only-nojs">Monthly report</h3>
+    <div class="tp" id="monthly-report" tabindex="-1" data-tab="Monthly report">
+      <h3 class="tt">Monthly report</h3>
+      <p class="td">The month's totals, budget variances and charts for management are ready on the first day of the month.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Data from the accounting program and the warehouse</strong></li>
         <li><small>Step 1 · Extract</small>The data for the period is extracted automatically.</li>
@@ -206,8 +208,9 @@
         <li class="out"><small>Result</small><strong>A monthly report ready on the first day of the month</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="KPI dashboard">
-      <h3 class="only-nojs">KPI dashboard</h3>
+    <div class="tp" id="kpi-dashboard" tabindex="-1" data-tab="KPI dashboard">
+      <h3 class="tt">KPI dashboard</h3>
+      <p class="td">The company's most important numbers on one screen, updated every morning and compared with the plan.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>The company's operating system, through its API or web interface</strong></li>
         <li><small>Step 1 · Download</small>Every morning the previous day's data is downloaded automatically.</li>
@@ -216,8 +219,9 @@
         <li class="out"><small>Result</small><strong>Key figures ready every morning, with no manual report</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="Receivables">
-      <h3 class="only-nojs">Receivables</h3>
+    <div class="tp" id="receivables" tabindex="-1" data-tab="Receivables">
+      <h3 class="tt">Receivables</h3>
+      <p class="td">You see who has not paid and for how long. Reminder letters are prepared and wait for your approval.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Issued invoices and bank payments</strong></li>
         <li><small>Step 1 · Match</small>Each payment is linked to the invoice it pays.</li>
@@ -240,8 +244,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Checks"></div>
-    <div class="tp" data-tab="Process audit">
-      <h3 class="only-nojs">Process audit</h3>
+    <div class="tp" id="process-audit" tabindex="-1" data-tab="Process audit">
+      <h3 class="tt">Process audit</h3>
+      <p class="td">I look at how the work is done, where time is lost and where control is missing. You get a report with recommendations.</p>
       <ol class="steps">
         <li><div><strong>How the work is done today</strong><span>I talk to the people who do the work and see which documents and programs they use.</span></div></li>
         <li><div><strong>Process map</strong><span>I describe the steps, the time each one takes and where hours are lost or errors creep in.</span></div></li>
@@ -250,8 +255,9 @@
       </ol>
       <p class="note2">The audit can be a service on its own or the first step before automation.</p>
     </div>
-    <div class="tp" data-tab="Price audit">
-      <h3 class="only-nojs">Price audit</h3>
+    <div class="tp" id="price-audit" tabindex="-1" data-tab="Price audit">
+      <h3 class="tt">Price audit</h3>
+      <p class="td">Every invoice is compared with the agreed prices and you see how much was overpaid.</p>
       <p class="lbl">Example with made-up data</p>
       <div class="tbl" role="table" aria-label="Example of a price audit on an invoice">
         <div class="r h" role="row"><span role="columnheader">Invoice line</span><span role="columnheader">Contract</span><span role="columnheader">Invoice</span><span role="columnheader">Difference</span></div>
@@ -267,8 +273,9 @@
         <li><div><strong>Variances</strong><span>A list of overpaid amounts to claim back from the supplier.</span></div></li>
       </ol>
     </div>
-    <div class="tp" data-tab="Food receiving checks">
-      <h3 class="only-nojs">Food and drink receiving checks</h3>
+    <div class="tp" id="food-receiving" tabindex="-1" data-tab="Food receiving checks">
+      <h3 class="tt">Food and drink receiving checks</h3>
+      <p class="td">A HACCP and ISO&nbsp;22000 log: supplier, batch and use-by date are filled in from the delivery documents.</p>
       <p class="lbl">HACCP and ISO&nbsp;22000</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Goods received notes, invoices, handover records and transport documents</strong></li>
@@ -279,8 +286,9 @@
       </ol>
       <p class="note2">The log follows the format of your food safety system. The program fills in the data and the employee decides whether the goods are accepted. During an inspection or a batch recall you see at once where a batch came from and with which document.</p>
     </div>
-    <div class="tp" data-tab="Trip logs and fuel">
-      <h3 class="only-nojs">Trip logs and fuel</h3>
+    <div class="tp" id="trip-logs" tabindex="-1" data-tab="Trip logs and fuel">
+      <h3 class="tt">Trip logs and fuel</h3>
+      <p class="td">Refuelling is compared with the trip logs, the mileage and the consumption norm. You get a list of differences.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Trip logs, fuel receipts and odometer readings</strong></li>
         <li><small>Step 1 · Extract</small>Data from the trip logs and the fuel receipts: date, vehicle, litres, amount.</li>
@@ -289,8 +297,9 @@
         <li class="out"><small>Result</small><strong>Checked trip logs and a variance report</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="Stocktaking">
-      <h3 class="only-nojs">Stocktaking</h3>
+    <div class="tp" id="stocktaking" tabindex="-1" data-tab="Stocktaking">
+      <h3 class="tt">Stocktaking</h3>
+      <p class="td">The counted stock from scanned sheets is compared with the books. Shortages, surpluses and scrap come out.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Scanned count sheets and data from the accounting or warehouse program</strong></li>
         <li><small>Step 1 · Enter</small>The scanned count sheets are entered into a spreadsheet, item by item.</li>
@@ -300,8 +309,9 @@
       </ol>
       <p class="note2">An example from my work: 28 scanned pages in 4 count sheets, about 1,100 items.</p>
     </div>
-    <div class="tp" data-tab="Construction control">
-      <h3 class="only-nojs">Construction cost control</h3>
+    <div class="tp" id="construction-control" tabindex="-1" data-tab="Construction control">
+      <h3 class="tt">Construction cost control</h3>
+      <p class="td">What has been built on the site, what it costs and whether the subcontractors’ statements match the contract.</p>
       <ol class="steps">
         <li><div><strong>Site assessment</strong><span>A report for management: what has been built, what it cost by activity and what is left.</span></div></li>
         <li><div><strong>Bills of quantities</strong><span>A priced bill of quantities for the work done, a forecast one for the remaining work and an independent one for the shell, based on the drawings and market prices.</span></div></li>
@@ -310,8 +320,9 @@
       </ol>
       <p class="note2">In one check of subcontractor certificates I found quantities counted twice and a deduction that had not been applied.</p>
     </div>
-    <div class="tp" data-tab="Audit trail">
-      <h3 class="only-nojs">Audit trail</h3>
+    <div class="tp" id="audit-trail" tabindex="-1" data-tab="Audit trail">
+      <h3 class="tt">Audit trail</h3>
+      <p class="td">For every number you can see which document it comes from, who checked it and who changed it.</p>
       <p class="lbl">In the programs I build</p>
       <ol class="steps">
         <li><div><strong>Link to the original</strong><span>Every line in a report leads back to the document it came from.</span></div></li>
@@ -334,8 +345,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Examples"></div>
-    <div class="tp" data-tab="Incoming invoices">
-      <h3 class="only-nojs">Incoming invoices</h3>
+    <div class="tp" id="incoming-invoices" tabindex="-1" data-tab="Incoming invoices">
+      <h3 class="tt">Incoming invoices</h3>
+      <p class="td">The data is read from a PDF or a photo, checked and entered in the accounting program without retyping.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>An invoice as a PDF, photo or scan</strong></li>
         <li><small>Step 1 · Extract</small>Supplier, company ID, number, date, lines, totals and VAT.</li>
@@ -344,8 +356,9 @@
         <li class="out"><small>Result</small><strong>The data is in the accounting program without manual entry</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="SAF-T">
-      <h3 class="only-nojs">SAF-T</h3>
+    <div class="tp" id="saf-t" tabindex="-1" data-tab="SAF-T">
+      <h3 class="tt">SAF-T</h3>
+      <p class="td">I put in order and check the data for the tax authority file: accounts, partners and invoice lines.</p>
       <ol class="steps">
         <li><div><strong>Chart of accounts</strong><span>Mapping of the company's accounts to the standard accounts of the tax authority. The table is approved once and used every month.</span></div></li>
         <li><div><strong>Business partners</strong><span>Finding missing company and VAT numbers, duplicate partners and wrong countries.</span></div></li>
@@ -354,8 +367,9 @@
       </ol>
       <p class="note2">The file for the tax authority is generated by the accounting software. My job is to make sure the data in it is correct. Nothing is filed without a person checking it.</p>
     </div>
-    <div class="tp" data-tab="Customs documents">
-      <h3 class="only-nojs">Customs documents</h3>
+    <div class="tp" id="customs-documents" tabindex="-1" data-tab="Customs documents">
+      <h3 class="tt">Customs documents</h3>
+      <p class="td">The goods items for the customs declaration are prepared from the invoice and the packing list.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>A 40-line PDF invoice and a packing list</strong></li>
         <li><small>Step 1 · Extract</small>Every line with its code, quantity and weight.</li>
@@ -379,8 +393,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Services"></div>
-    <div class="tp" data-tab="AI adoption">
-      <h3 class="only-nojs">AI adoption</h3>
+    <div class="tp" id="ai-adoption" tabindex="-1" data-tab="AI adoption">
+      <h3 class="tt">AI adoption</h3>
+      <p class="td">I set up Claude or Gemini for your work, write the rules for your data and train the team.</p>
       <ol class="steps">
         <li><div><strong>Setup</strong><span>Accounts and settings that fit the company's work.</span></div></li>
         <li><div><strong>Data rules</strong><span>Written rules on which documents may be processed with AI and which may not.</span></div></li>
@@ -390,8 +405,9 @@
       </ol>
       <p class="note2"><a href="customs-agencies/">AI for customs brokers and freight forwarders</a></p>
     </div>
-    <div class="tp" data-tab="Local AI models">
-      <h3 class="only-nojs">Local AI models</h3>
+    <div class="tp" id="local-ai-models" tabindex="-1" data-tab="Local AI models">
+      <h3 class="tt">Local AI models</h3>
+      <p class="td">AI that runs on your own computer or server. The documents stay inside the company.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Documents and knowledge that must stay inside the company</strong></li>
         <li><small>Step 1 · Model</small>I choose an open model for the task, such as Llama, Gemma or Qwen, and install it on your own computer or server.</li>
@@ -426,8 +442,9 @@
         <p class="note2">The model itself is not changed inside. It is extended with instructions, examples and lessons, so the training runs on an ordinary computer. I prepare a model for a company in the same way, with its own documents and rules.</p>
       </div>
     </div>
-    <div class="tp" data-tab="Automations">
-      <h3 class="only-nojs">Automations</h3>
+    <div class="tp" id="automations" tabindex="-1" data-tab="Automations">
+      <h3 class="tt">Automations</h3>
+      <p class="td">I connect email, spreadsheets, the shop and accounting with n8n, Make, Zapier and others, so nothing is retyped by hand.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Work that passes through several programs</strong></li>
         <li><small>Step 1 · Start</small>The automation starts with a new email, a completed form, an order, a file in a folder or at a set time.</li>
@@ -444,8 +461,9 @@
         <div><em>And others</em><strong>Power Automate, Google Apps Script, custom scripts</strong><span>For companies on Microsoft 365 or Google Workspace and when ready-made platforms are not enough.</span></div>
       </div>
     </div>
-    <div class="tp" data-tab="Digital assistants">
-      <h3 class="only-nojs">Digital assistants</h3>
+    <div class="tp" id="digital-assistants" tabindex="-1" data-tab="Digital assistants">
+      <h3 class="tt">Digital assistants</h3>
+      <p class="td">A helper for the company or for one person: it searches documents, drafts letters and reminds you of deadlines.</p>
       <div class="cards2">
         <div><em>For the company</em><strong>Company digital assistant</strong><span>Searches the company's documents and rules and answers with the source. Prepares reports, letters and offers, creates tasks and fills in tables. Access is set for each member of staff.</span></div>
         <div><em>For one person</em><strong>Personal digital assistant</strong><span>Sorts email, calendar and tasks, reminds you of deadlines, keeps notes and a budget. It can be controlled by voice and from the phone.</span><span class="lk"><a href="#tanatos">Example: Tanatos AI</a></span></div>
@@ -459,8 +477,9 @@
         <li class="out"><small>Result</small><strong>An assistant that knows your work and asks before it acts</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="Chatbots">
-      <h3 class="only-nojs">Chatbots</h3>
+    <div class="tp" id="chatbots" tabindex="-1" data-tab="Chatbots">
+      <h3 class="tt">Chatbots</h3>
+      <p class="td">Answers customers on the website, Messenger, Telegram or Viber at any time of day or night.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Questions from customers and staff</strong></li>
         <li><small>Step 1 · Knowledge</small>The bot learns your documents, prices and frequent questions.</li>
@@ -469,8 +488,9 @@
         <li class="out"><small>Result</small><strong>Answers for customers at any time of day</strong></li>
       </ol>
     </div>
-    <div class="tp" data-tab="API integrations">
-      <h3 class="only-nojs">API integrations</h3>
+    <div class="tp" id="api-integrations" tabindex="-1" data-tab="API integrations">
+      <h3 class="tt">API integrations</h3>
+      <p class="td">Two programs that do not talk to each other today start exchanging their data automatically.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Programs that do not exchange data today</strong></li>
         <li><small>Step 1 · Connection</small>I connect accounting software, an online shop, a CRM, Google or Microsoft 365 through their APIs.</li>
@@ -494,8 +514,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Services"></div>
-    <div class="tp" data-tab="Windows programs">
-      <h3 class="only-nojs">Windows programs</h3>
+    <div class="tp" id="windows-programs" tabindex="-1" data-tab="Windows programs">
+      <h3 class="tt">Windows programs</h3>
+      <p class="td">A program for one specific job in the company, such as reading invoices or keeping the delivery log.</p>
     <p class="lbl">Portfolio</p>
     <p class="note2"><a href="portfolio/">Selected projects with pictures: the problem and the result</a></p>
     <div class="cards2">
@@ -512,8 +533,9 @@
       <div><em>Utilities</em><strong>Desktop organiser</strong><span>Automatically sorts the files on the Windows desktop by type and date.</span><span class="lk"><a href="https://github.com/Tanatos1987/win-desktop-cleaner" rel="noopener" target="_blank">GitHub</a></span></div>
     </div>
     </div>
-    <div class="tp" data-tab="Web pages">
-      <h3 class="only-nojs">Web pages</h3>
+    <div class="tp" id="web-pages" tabindex="-1" data-tab="Web pages">
+      <h3 class="tt">Web pages</h3>
+      <p class="td">A website for your company that works on phone and computer and leads to an enquiry, a call or a booking.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>What the visitor should do</strong></li>
         <li><small>Step 1 · Plan</small>We decide on the pages, the texts and the goal: an enquiry, a call, a booking or an order.</li>
@@ -528,8 +550,9 @@
         <div><em>App page</em><strong>Real Spy Detector</strong><span>A page for the app with video, pictures and a link to Google Play.</span><span class="lk"><a href="https://tanatos1987.github.io/rsd-hidden-camera-detector/" rel="noopener" target="_blank">Open the page</a></span></div>
       </div>
     </div>
-    <div class="tp" data-tab="Online shops">
-      <h3 class="only-nojs">Online shops</h3>
+    <div class="tp" id="online-shops" tabindex="-1" data-tab="Online shops">
+      <h3 class="tt">Online shops</h3>
+      <p class="td">A shop with your products, card payment and courier delivery, on Shopify, WooCommerce or custom-made.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Your products, prices and way of working</strong></li>
         <li><small>Step 1 · Platform</small>We choose Shopify, WooCommerce or a custom solution, depending on the number of products and the budget.</li>
@@ -554,8 +577,9 @@
   </div>
   <div class="pa">
     <div class="tabs" role="tablist" aria-label="Services"></div>
-    <div class="tp" data-tab="My apps">
-      <h3 class="only-nojs">My apps</h3>
+    <div class="tp" id="my-apps" tabindex="-1" data-tab="My apps">
+      <h3 class="tt">My apps</h3>
+      <p class="td">The Android apps I have made: Real Spy Detector, Azqm and CarWhy.</p>
     <p class="lbl">Portfolio</p>
     <p class="note2"><a href="portfolio/">Selected projects with pictures: the problem and the result</a></p>
     <div class="cards2">
@@ -567,8 +591,9 @@
       <div><em>Documents</em><strong>CV Studio for Android</strong><span>The same CV program, on the phone.</span><span class="lk"><a href="https://github.com/Tanatos1987/CVStudio" rel="noopener" target="_blank">GitHub</a></span></div>
     </div>
     </div>
-    <div class="tp" data-tab="Custom app">
-      <h3 class="only-nojs">Custom app</h3>
+    <div class="tp" id="custom-app" tabindex="-1" data-tab="Custom app">
+      <h3 class="tt">Custom app</h3>
+      <p class="td">An app for iPhone, Android or both, built from your idea or from a process in your company.</p>
       <ol class="flow">
         <li class="inp"><small>Input</small><strong>Your idea or a process in the company</strong></li>
         <li><small>Step 1 · Brief</small>We describe the screens, the data and the people who will use the app.</li>
@@ -593,7 +618,8 @@
     <nav class="mn" aria-label="Other screens"></nav>
   </div>
   <div class="pa">
-    <section aria-label="Contacts">
+    <section id="contacts" tabindex="-1" data-t="Contacts" data-d="Phone, email and LinkedIn. The first consultation is free." aria-label="Contacts">
+      <p class="lbl">Contacts</p>
       <div class="contact">
         <strong style="font-size:16px">Free consultation, about 30 minutes</strong>
         <a href="mailto:vimpactconsultbg@protonmail.com">vimpactconsultbg@protonmail.com</a>
@@ -604,7 +630,7 @@
         <span>Todor Mariyanov Nikolov, self-employed, BULSTAT 181722876, Dobrich, Bulgaria. Not registered for VAT.</span>
       </div>
     </section>
-    <section>
+    <section id="what-i-do" tabindex="-1" data-t="What I do" data-d="Process audits, automation and programs for companies, with close to 14 years in customs.">
       <p class="lbl">What I do</p>
       <div class="about">
         <p>I help companies stop entering data by hand and automate the repetitive work in finance, accounting and administration.</p>
@@ -625,7 +651,7 @@
         <li>Custom iOS, Android and Windows apps, web pages and online shops to each client's requirements.</li>
       </ul>
     </section>
-    <section>
+    <section id="cv" tabindex="-1" data-t="CV" data-d="Where I have worked, what I have studied and which tools I use.">
       <p class="lbl">CV</p>
       <ol class="cv">
         <li><small>since February 2026</small><strong>Internal audit and financial control</strong><span>Responsible for internal audit and financial control at two companies in Varna: checks of documents, costs, prices and contracts.</span></li>
@@ -639,7 +665,7 @@
         <li><small>Languages</small><strong>Bulgarian and English</strong><span>Bulgarian native, English very good.</span></li>
       </ol>
     </section>
-    <section>
+    <section id="in-house-projects" tabindex="-1" data-t="In-house projects" data-d="What I have built in my job in internal audit and financial control.">
       <p class="lbl">Portfolio: in-house projects</p>
     <p class="note2"><a href="portfolio/">Selected projects with pictures: the problem and the result</a></p>
       <div class="about"><p>From October to December 2026 I worked on 24 projects in my internal audit and financial control role, and some of them are still under way. The projects are private, so they are described here in summary and without company data.</p></div>
@@ -654,7 +680,7 @@
         <div><em>AI</em><strong>Chatbot and AI assistants</strong><span>A website chatbot covering more than 70 topics, with 99% correct answers on a large test, a mascot and a training questionnaire. A voice-controlled 3D command centre for audit with an AI assistant that acts only after confirmation. A concept for an AI assistant with live advertising and sales figures.</span><span class="pv">3 projects · October – November 2026</span></div>
       </div>
     </section>
-    <section>
+    <section id="how-we-work" tabindex="-1" data-t="How we work together" data-d="Four steps: consultation, audit with an offer, development and support.">
       <p class="lbl">How we work together</p>
       <ol class="steps">
         <li><div><strong>Consultation</strong><span>30 minutes, free. We talk through your current processes.</span></div></li>
@@ -663,7 +689,7 @@
         <li><div><strong>Support</strong><span>Changes when the processes in the company change.</span></div></li>
       </ol>
     </section>
-    <section>
+    <section id="clips" tabindex="-1" data-t="Video" data-d="Short clips about the services and about my apps.">
       <p class="lbl">Video</p>
       <div class="clips">
         <figure class="wide"><video controls preload="none" playsinline poster="../img/vi-reel.jpg" src="../video/vi-reel.mp4"></video><figcaption>VImpact Consult: business process optimisation</figcaption></figure>
@@ -752,8 +778,8 @@
   <p id="ck-t"><strong id="ck-h">Cookies</strong> This site uses no advertising cookies. Visits are counted with Cloudflare Web Analytics, without cookies and without storing your IP address. If you accept, your browser will remember that you have already entered the office, and the font will load from Google Fonts. If you decline, the site works without them and stops counting your visits.</p>
   <div class="ck-b"><button class="ck-no" type="button">Decline</button><button class="cta ck-yes" type="button">Accept</button></div>
 </div>
-<script src="../assets/site.js" defer></script>
-<script>if(document.documentElement.classList.contains("can3")){var s=document.createElement("script");s.type="module";s.src="../assets/office/office3d.js";document.body.appendChild(s)}</script>
+<script src="../assets/site.js?v=0101b" defer></script>
+<script>if(document.documentElement.classList.contains("can3")){var s=document.createElement("script");s.type="module";s.src="../assets/office/office3d.js?v=0101b";document.body.appendChild(s)}</script>
 <script src="../assets/visits.js" defer></script>
 </body>
 </html>
