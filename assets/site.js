@@ -23,7 +23,14 @@
   };
   const FORM = EN ? 'consultation' : 'konsultacia';
   const ALIAS = EN ? {} : { a: 'spravki', c: 'odit', v: 'fakturi', i: 'ai', p: 'programi', m: 'prilozhenia', t: 'za-men' };
-  const norm = (h) => { h = (h || '').toLowerCase(); return ALIAS[h] || h; };
+  /* an address such as #tanatos: a heading inside a tab of a screen */
+  const spotOf = (h) => {
+    const el = h && document.getElementById(h);
+    const p = el && el.closest('#dlg .tp');
+    const a = p && p.closest('.gp');
+    return a ? { k: a.dataset.k, a, n: $$('.tp', a).indexOf(p), el } : null;
+  };
+  const norm = (h) => { h = (h || '').toLowerCase(); const s = spotOf(h); return s ? s.k : ALIAS[h] || h; };
 
   const intro = $('.intro');
   const seat = $('.seat');
@@ -310,6 +317,16 @@
     $$('.tp', a).forEach((p, i) => { p.hidden = i !== n; });
   }
 
+  function spot(h) {
+    const s = spotOf((h || '').toLowerCase());
+    if (!s || cur !== s.k) return;
+    pickTab(s.a, s.n);
+    const to = () => { if (cur === s.k) s.el.scrollIntoView({ block: 'start' }); };
+    to();
+    setTimeout(to, 350); /* once more, when the pictures above have their place */
+    s.el.focus({ preventScroll: true });
+  }
+
   dlg.setAttribute('role', 'dialog');
   dlg.setAttribute('aria-modal', 'true');
 
@@ -447,6 +464,8 @@
       e.preventDefault();
       if (intro.dataset.s !== 'in') enterNow(null);
       go(h, a);
+      const raw = a.getAttribute('href').slice(1);
+      if (spotOf(raw)) { setUrl(raw, false); spot(raw); }
     }
   });
   document.addEventListener('keydown', (e) => {
@@ -456,7 +475,7 @@
     const k = norm(location.hash.slice(1));
     if (location.hash === TXT && O3) { toText(); return; }
     if (!location.hash && root.classList.contains('txt') && root.classList.contains('can3') && !cur) { toOffice(); return; }
-    if (keys.includes(k)) { if (cur !== k) open(k); } else if (cur) { pushed = false; close(); }
+    if (keys.includes(k)) { if (cur !== k) open(k); spot(location.hash.slice(1)); } else if (cur) { pushed = false; close(); }
   }
   window.addEventListener('popstate', sync);
   window.addEventListener('hashchange', sync);
@@ -525,6 +544,7 @@
     if (keys.includes(startKey)) {
       stage('in');
       if (cur !== startKey) open(startKey);
+      spot(location.hash.slice(1));
     } else if (seen || location.hash === '#desk') {
       stage('in');
     } else {
@@ -553,6 +573,6 @@
     intro.dataset.s = 'in';
     seatDown();
     if (keys.includes(startKey) || seen || location.hash === '#desk') root.dataset.inside = '1';
-    if (keys.includes(startKey)) open(startKey);
+    if (keys.includes(startKey)) { open(startKey); spot(location.hash.slice(1)); }
   } else startPlain();
 })();

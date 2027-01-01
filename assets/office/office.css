@@ -18,7 +18,7 @@
 /* the first picture is there at once, the 3D office comes in its place */
 .poster{position:absolute;inset:0;z-index:1;background:#110e0b url(img/poster-w.jpg) center/cover;transition:opacity .7s,visibility .7s}
 @media not all and (min-aspect-ratio:11/10){.poster{background-image:url(img/poster-t.jpg)}}
-.open .poster{opacity:0;visibility:hidden}
+.open .poster{opacity:0;visibility:hidden;pointer-events:none}
 #o3:not(.open) #door{opacity:1;visibility:visible}#o3:not(.open) .act,#o3.open #bar{display:none}#o3:not(.open) .nav{opacity:0}
 #bar{display:grid;gap:10px;justify-items:center;font-weight:700;font-size:15px;text-shadow:0 1px 3px #000,0 1px 12px #000}
 #bar i{display:block;height:5px;width:min(280px,66vw);background:#3a3027;border-radius:5px;overflow:hidden}#bar b{display:block;height:100%;width:3%;background:var(--brass);transition:width .25s}

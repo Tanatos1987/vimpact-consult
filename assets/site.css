@@ -227,6 +227,16 @@ html:not(.js) .tp+.tp{margin-top:24px}
 .tbl .bad{color:#F0A58F;font-weight:700}
 .tbl .ok{color:#9FD3AE;font-weight:700}
 .sum{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--cream);color:var(--dark);font-weight:700}
+.lb2{margin-top:20px}
+.note2+.cards2{margin-top:12px}
+.ex{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22)}
+.tp .ex h3{font-size:20px;margin:0 0 8px;scroll-margin-top:18px;outline:0}
+.ex h4{font-size:16px;margin:22px 0 8px}
+.ex p{margin:0 0 12px;line-height:1.6;color:var(--ink3)}
+.shot{margin:14px 0}
+.shot a{display:block}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#06080E}
+.shot figcaption{margin-top:7px;font-size:13px;line-height:1.45;color:var(--ink2)}
 .note2{margin:12px 0 0;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);color:var(--ink3);line-height:1.55}
 .cards2{display:grid;gap:10px}
 .cards2>div{display:flex;flex-direction:column;gap:5px;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05)}

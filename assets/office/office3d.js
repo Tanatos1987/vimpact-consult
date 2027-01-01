@@ -17,9 +17,9 @@ const L = EN ? {
   folders: [['Reports', 'Produced on a schedule, with data from several sources.', ['Before and now', 'Monthly report', 'Chart'], 'reports'],
     ['Control and audit', 'Process and price audits, HACCP receiving checks, stocktaking.', ['Receiving checks', 'Price audit', 'Trip log'], 'audit'],
     ['Invoices and SAF-T', 'The data is read from the invoice, checked and prepared for import and for SAF-T.', ['The invoice', 'Check', 'Import'], 'invoices'],
-    ['AI, chatbots and APIs', 'AI adoption, chatbots, local AI, personal assistants and API integrations.', ['AI assistant', 'Chatbot', 'Local AI'], 'ai'],
-    ['Windows programs', "Custom programs and scripts built for the client's needs.", ['Table', 'Recognition', 'Before saving'], 'windows'],
-    ['Android apps', "Custom apps built for the client's needs.", ['All three', 'CarWhy', 'Azqm'], 'android'],
+    ['AI and automations', 'Local AI models, automations with n8n, Make and Zapier, digital assistants, chatbots and API integrations.', ['AI assistant', 'Chatbot', 'Tanatos AI'], 'ai'],
+    ['Programs and websites', "Windows programs, web pages, online shops and other solutions to each client's requirements.", ['Table', 'Recognition', 'Website'], 'windows'],
+    ['iOS and Android apps', "Custom apps to each client's requirements.", ['All three', 'CarWhy', 'Azqm'], 'android'],
     ['Todor Nikolov', 'About me, CV, portfolio and contacts.', ['Photo', 'What I do', 'Contacts'], 'about']],
   slides: [['Monthly report', 'The data is collected and arranged automatically. 2.5 to 3 hours of manual work become under 3 minutes.'], ['Invoices read automatically', 'A Windows program takes the lines from the invoice and prepares them for saving.'], ['AI assistant for documents', 'It recognises the fields in a document and shows how sure it is about each one.'], ['Real Spy Detector', 'My Android app. It finds hidden cameras and trackers.'], ['CarWhy', 'My Android app. It reads your car data over Bluetooth and explains the faults.'], ['Azqm', 'My Android app. A food and activity diary.']],
   qa: [['Is there a mistake in the invoice?', 'The lines add up to 1,070.00 €, VAT is 214.00 €, total 1,284.00 €. The sums are right. This number has not been entered before.'], ['How much did we sell in June?', '48,200 € in sales with 31,640 € in costs. June is the best month of the year so far.'], ['Where do the documents go?', 'Nowhere. The model runs on a computer in the company and the files stay with you.']],
@@ -32,9 +32,9 @@ const L = EN ? {
   folders: [['Справки и отчети', 'Изготвят се по график, с данни от различни източници.', ['Преди и сега', 'Месечна справка', 'Графика'], 'spravki'],
     ['Контрол и одит', 'Одит на процесите и на цените, НАССР и входящ контрол, инвентаризация.', ['Входящ контрол', 'Одит на цените', 'Пътен лист'], 'odit'],
     ['Фактури и SAF-T', 'Данните се извличат от фактурата, проверяват се и се подготвят за импорт и за SAF-T.', ['Фактурата', 'Проверка', 'Импорт'], 'fakturi'],
-    ['AI, чат ботове и API', 'Внедряване на AI, чат ботове, локален AI, персонални асистенти и API интеграции.', ['AI асистент', 'Чат бот', 'Локален AI'], 'ai'],
-    ['Програми за Windows', 'Индивидуални програми и скриптове според нуждите на клиента.', ['Таблица', 'Разпознаване', 'Преди запис'], 'programi'],
-    ['Приложения за Android', 'Индивидуални приложения според нуждите на клиента.', ['Трите', 'CarWhy', 'Azqm'], 'prilozhenia'],
+    ['AI и автоматизации', 'Локални AI модели, автоматизации с n8n, Make и Zapier, дигитални асистенти, чат ботове и API интеграции.', ['AI асистент', 'Чат бот', 'Tanatos AI'], 'ai'],
+    ['Програми и сайтове', 'Програми за Windows, web страници, електронни магазини и други решения според изискванията на клиента.', ['Таблица', 'Разпознаване', 'Сайт'], 'programi'],
+    ['Приложения за iOS и Android', 'Индивидуални приложения според изискванията на клиента.', ['Трите', 'CarWhy', 'Azqm'], 'prilozhenia'],
     ['Тодор Николов', 'За мен, автобиография, портфолио и контакти.', ['Снимка', 'Какво правя', 'Контакти'], 'za-men']],
   slides: [['Месечна справка', 'Данните се събират и подреждат автоматично. Ръчната работа от 2,5–3 часа става под 3 минути.'], ['Автоматично четене на фактури', 'Програма за Windows извлича редовете от фактурата и ги подготвя за запис.'], ['AI асистент за документи', 'Разпознава полетата в документ и показва колко е сигурен за всяко от тях.'], ['Real Spy Detector', 'Мое приложение за Android. Намира скрити камери и следящи устройства.'], ['CarWhy', 'Мое приложение за Android. Чете данните на колата през Bluetooth и обяснява повредите.'], ['Azqm', 'Мое приложение за Android. Дневник на храненето и движението.']],
   qa: [['Има ли грешка във фактурата?', 'Сборът на редовете е 1 070,00 €, ДДС е 214,00 €, общо 1 284,00 €. Сметката излиза. Номерът не е въвеждан досега.'], ['Колко продадохме през юни?', '48 200 € приход при 31 640 € разход. Юни е най-силният месец от началото на годината.'], ['Къде отиват документите?', 'Никъде. Моделът работи на компютър във фирмата и файловете остават при вас.']],
@@ -164,7 +164,7 @@ function start(G) {
   function panel() { const e = $('#pan'); let h = '';
     if (at0 === 1 && cur >= 0) { const f = F[cur]; h = `<h2>${f.n}</h2><p>${f.p}</p>${row(f.t.map((t, i) => B1(`data-t="${i}"`, t, ` aria-pressed="${i === f.act}"`)).join(''))}${row(lead('#' + f.h, f.k === 'zam' ? L.about : L.more) + B1(`data-f="${(cur + 1) % F.length}"`, L.next) + B1('data-c', L.close))}${cur < 5 ? `<p class="note">${L.demo}</p>` : ''}`; }
     if (at0 === 2) h = `<h2>${SL[sl][1]}</h2><p>${SL[sl][2]}</p>${row(B1('data-s="-1"', L.prev) + B1('data-s="1"', L.next) + `<span class="note">${sl + 1} ${L.of} ${SL.length}</span>`)}${row(lead(L.port, L.all))}`;
-    if (at0 === 3) h = `<h2>${L.aiH}</h2><p>${L.aiP} <a href="#ai">${L.aiM}</a></p>${row(QA.map((q, i) => B1(`data-q="${i}"`, q[0], ` aria-pressed="${i === qa}"`)).join(''))}<p class="note">${L.aiN}</p>`;
+    if (at0 === 3) h = `<h2>${L.aiH}</h2><p>${L.aiP} <a href="#tanatos">${L.aiM}</a></p>${row(QA.map((q, i) => B1(`data-q="${i}"`, q[0], ` aria-pressed="${i === qa}"`)).join(''))}<p class="note">${L.aiN}</p>`;
     if (at0 === 4) h = `<h2>${L.meH}</h2><p>${L.meP}</p>${row(lead('#' + L.form, L.meB))}<p><a href="tel:+359896436950">${L.tel}</a><br><a href="mailto:vimpactconsultbg@protonmail.com">vimpactconsultbg@protonmail.com</a></p><p class="note">${L.who} <button type="button" class="lk ck-open">${L.ck}</button></p>`;
     if (h) e.innerHTML = h; }
   const hasPan = () => !leg && (at0 > 1 || (at0 === 1 && cur >= 0));
