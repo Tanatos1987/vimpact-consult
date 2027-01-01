@@ -43,6 +43,42 @@
   let t1 = 0;
   let t2 = 0;
 
+  /* ---------- the 3D office (assets/office/office3d.js) draws the door and the room;
+     this script keeps the screens, the form, the calculator and the text version ---------- */
+  let O3 = root.classList.contains('o3');
+  const TXT = EN ? '#text' : '#tekst';
+  const office = (d) => document.dispatchEvent(new CustomEvent('vi:office', { detail: d }));
+  const calcBox = $('.calc');
+  const calcHome = calcBox && calcBox.parentNode;
+  const calcNext = calcBox && calcBox.nextElementSibling;
+  function calcTo(where) {
+    if (!calcBox) return;
+    if (where === 'office') $('#cbox').appendChild(calcBox);
+    else if (where === 'text') $('.mob').appendChild(calcBox);
+    else calcHome.insertBefore(calcBox, calcNext);
+  }
+  function calcShow(on) {
+    root.classList.toggle('calc-on', on);
+    const b = on ? $('#c-type') : $('[data-calc]');
+    if (b) b.focus({ preventScroll: true });
+  }
+  function toText() {
+    O3 = false;
+    root.classList.remove('o3', 'calc-on');
+    root.classList.add('txt');
+    calcTo('text');
+    stage('in');
+    if (location.hash !== TXT) { try { history.pushState({}, '', TXT); } catch (e) { /* ignore */ } }
+    window.scrollTo(0, 0);
+  }
+  function toOffice() {
+    O3 = true;
+    root.classList.remove('txt');
+    root.classList.add('o3');
+    calcTo('office');
+    setUrl(null, false);
+  }
+
   /* ---------- cookies: ask first, load Google Fonts and remember the visit only after "accept" ---------- */
   const CK = 'vi-consent';
   const ck = $('#ck');
@@ -69,11 +105,12 @@
     $('.ck-yes', ck).addEventListener('click', () => setConsent('yes'));
     $('.ck-no', ck).addEventListener('click', () => setConsent('no'));
   }
-  $$('.ck-open').forEach((b) => b.addEventListener('click', () => {
+  document.addEventListener('click', (e) => { if (e.target.closest('.ck-open')) askAgain(); });
+  function askAgain() {
     if (!ck) return;
     ck.hidden = false;
     $('.ck-yes', ck).focus();
-  }));
+  }
 
   /* ---------- calculator ---------- */
   const cType = $('#c-type');
@@ -191,6 +228,8 @@
     } catch (e) { /* no sound, no problem */ }
   }
   function knock() {
+    if (O3) { calcShow(false); if (touched) fillForm(); office({ go: 4, knock: true, then: FORM }); return; }
+    if (root.classList.contains('txt')) { if (touched) fillForm(); go(FORM); return; }
     if (intro.dataset.s !== 'door') return;
     if (touched) fillForm();
     knockSound();
@@ -213,6 +252,7 @@
     const mz = document.createElement('div');
     mz.className = 'mzm';
     const im = document.createElement('img');
+    im.loading = 'lazy';
     im.src = $('.zm>img', scene).getAttribute('src');
     im.alt = '';
     im.width = 1344;
@@ -340,6 +380,7 @@
     }
   }
   function go(k, el) {
+    if (O3 && k === FORM && touched) fillForm();
     if (!cur) {
       pushed = setUrl(k, true);
       open(k, el && el.closest('.zm') ? originOf(el) : null);
@@ -348,6 +389,12 @@
       if (!setUrl(k, false)) location.replace('#' + k);
       open(k);
     }
+  }
+  function playReel() {
+    if (!reel || reduce.matches) return;
+    if (reel.dataset.poster) { reel.poster = reel.dataset.poster; delete reel.dataset.poster; }
+    const p = reel.play();
+    if (p && p.catch) p.catch(() => { /* autoplay blocked, poster stays */ });
   }
   function goHome() {
     timers.forEach(clearTimeout);
@@ -365,14 +412,13 @@
     pushed = false;
     setUrl(null, false);
     try { sessionStorage.removeItem('vi-in'); } catch (e) { /* ignore */ }
+    if (O3) { office({ go: 0 }); return; }
+    if (root.classList.contains('txt')) { window.scrollTo(0, 0); return; }
     intro.removeAttribute('aria-hidden');
     stage('door');
     intro.scrollTop = 0;
     window.scrollTo(0, 0);
-    if (reel && !reduce.matches) {
-      const p = reel.play();
-      if (p && p.catch) p.catch(() => { /* autoplay blocked, poster stays */ });
-    }
+    playReel();
     $('.knock').focus({ preventScroll: true });
   }
   function back() {
@@ -382,6 +428,11 @@
   }
 
   document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-calc]')) { calcShow(true); return; }
+    if (e.target.closest('[data-calc-x]')) { calcShow(false); return; }
+    if (e.target.closest('.to3')) { toOffice(); return; }
+    const sk = e.target.closest('a.skip,a[href="' + TXT + '"]');
+    if (sk && O3) { e.preventDefault(); toText(); const f = $('.mob h1'); f.tabIndex = -1; f.focus({ preventScroll: true }); return; }
     const hm = e.target.closest('a.home');
     if (hm && !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
       e.preventDefault();
@@ -403,6 +454,8 @@
   });
   function sync() {
     const k = norm(location.hash.slice(1));
+    if (location.hash === TXT && O3) { toText(); return; }
+    if (!location.hash && root.classList.contains('txt') && root.classList.contains('can3') && !cur) { toOffice(); return; }
     if (keys.includes(k)) { if (cur !== k) open(k); } else if (cur) { pushed = false; close(); }
   }
   window.addEventListener('popstate', sync);
@@ -468,16 +521,38 @@
   const startKey = norm(location.hash.slice(1));
   let seen = false;
   if (consent === 'yes') { try { seen = sessionStorage.getItem('vi-in') === '1'; } catch (e) { /* ignore */ } }
-  if (keys.includes(startKey)) {
-    stage('in');
-    open(startKey);
-  } else if (seen || location.hash === '#desk') {
-    stage('in');
-  } else {
-    stage('door');
-    if (reel && !reduce.matches) {
-      const p = reel.play();
-      if (p && p.catch) p.catch(() => { /* autoplay blocked, poster stays */ });
+  function startPlain() {
+    if (keys.includes(startKey)) {
+      stage('in');
+      if (cur !== startKey) open(startKey);
+    } else if (seen || location.hash === '#desk') {
+      stage('in');
+    } else {
+      stage('door');
+      playReel();
     }
   }
+  window.viOffice = {
+    open: (k) => go(k),
+    text: toText,
+    calc: calcShow,
+    entered: () => { if (consent === 'yes') { try { sessionStorage.setItem('vi-in', '1'); } catch (e) { /* private mode */ } } },
+    /* the device could not draw the office: the page goes on as before */
+    fail: () => {
+      const was = O3;
+      O3 = false;
+      root.classList.remove('o3', 'can3', 'calc-on');
+      if (was) { calcTo('door'); startPlain(); }
+    }
+  };
+  if (root.classList.contains('txt')) {
+    calcTo('text');
+    stage('in');
+  } else if (O3) {
+    calcTo('office');
+    intro.dataset.s = 'in';
+    seatDown();
+    if (keys.includes(startKey) || seen || location.hash === '#desk') root.dataset.inside = '1';
+    if (keys.includes(startKey)) open(startKey);
+  } else startPlain();
 })();
